@@ -573,7 +573,6 @@ FrameOutput SingleStreamDecoder::get_frame_at_index_internal(
     std::optional<torch::stable::Tensor> pre_allocated_output_tensor) {
   validate_active_stream(AVMEDIA_TYPE_VIDEO);
 
-  const auto& stream_info = stream_infos_[active_stream_index_];
   const auto& stream_metadata =
       container_metadata_.all_stream_metadata[active_stream_index_];
 
@@ -587,7 +586,7 @@ FrameOutput SingleStreamDecoder::get_frame_at_index_internal(
   validate_frame_index(stream_metadata, frame_index);
 
   int64_t pts = get_pts(frame_index);
-  set_cursor_pts_in_seconds(pts_to_seconds(pts, stream_info.time_base));
+  set_cursor(pts);
   return get_next_frame_internal(pre_allocated_output_tensor);
 }
 
@@ -1237,8 +1236,12 @@ void SingleStreamDecoder::set_cursor_pts_in_seconds(double seconds) {
   // Audio seeking is handled internally by getFramesPlayedInRangeAudio()
   // with preroll, see [Audio pre-roll and post-roll].
   validate_active_stream(AVMEDIA_TYPE_VIDEO);
-  set_cursor(seconds_to_closest_pts(
-      seconds, stream_infos_[active_stream_index_].time_base));
+  // We round down: the cursor must not land past the frame that is played at
+  // `seconds`. Rounding to the closest pts can pick the next frame (and its
+  // keyframe) when the time base is coarse, e.g. 1/25 for some AVI files.
+  const AVRational& time_base = stream_infos_[active_stream_index_].time_base;
+  set_cursor(static_cast<int64_t>(
+      std::floor(seconds * time_base.den / time_base.num)));
 }
 
 void SingleStreamDecoder::set_cursor(int64_t pts) {
