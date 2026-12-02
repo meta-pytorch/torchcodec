@@ -1238,10 +1238,16 @@ void SingleStreamDecoder::set_cursor_pts_in_seconds(double seconds) {
   validate_active_stream(AVMEDIA_TYPE_VIDEO);
   // We round down: the cursor must not land past the frame that is played at
   // `seconds`. Rounding to the closest pts can pick the next frame (and its
-  // keyframe) when the time base is coarse, e.g. 1/25 for some AVI files.
+  // keyframe) when the time base is coarse, e.g. 1/25 for some AVI files. We
+  // start from the closest pts and step back if it is past `seconds`, rather
+  // than using floor(): this way a `seconds` obtained from pts_to_seconds()
+  // maps back to that exact pts despite floating point error.
   const AVRational& time_base = stream_infos_[active_stream_index_].time_base;
-  set_cursor(static_cast<int64_t>(
-      std::floor(seconds * time_base.den / time_base.num)));
+  int64_t pts = seconds_to_closest_pts(seconds, time_base);
+  if (pts_to_seconds(pts, time_base) > seconds) {
+    --pts;
+  }
+  set_cursor(pts);
 }
 
 void SingleStreamDecoder::set_cursor(int64_t pts) {
