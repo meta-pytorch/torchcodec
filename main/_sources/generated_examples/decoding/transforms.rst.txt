@@ -496,8 +496,8 @@ sequentially:
 
  .. code-block:: none
 
-    decoder transforms:    times_med = 3723.73ms +- 55.40
-    torchvision transform: times_med = 4278.69ms +- 67.99
+    decoder transforms:    times_med = 3786.43ms +- 46.23
+    torchvision transform: times_med = 5008.37ms +- 164.08
 
 
 
@@ -525,8 +525,8 @@ even be faster!
 
  .. code-block:: none
 
-    decoder transforms:    times_med = 10851.61ms +- 5.45
-    torchvision transform: times_med = 12728.31ms +- 2.51
+    decoder transforms:    times_med = 11091.41ms +- 193.55
+    torchvision transform: times_med = 13119.75ms +- 93.41
 
 
 
@@ -559,7 +559,7 @@ In brief, our performance guidance is:
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (2 minutes 30.334 seconds)
+   **Total running time of the script:** (2 minutes 35.811 seconds)
 
 
 .. _sphx_glr_download_generated_examples_decoding_transforms.py:
