@@ -5,10 +5,15 @@
         "url": "https://meta-pytorch.org/torchcodec/main/"
     },
     {
-        "name": "0.17 (stable)",
-        "version": "0.17",
-        "url": "https://meta-pytorch.org/torchcodec/0.17/",
+        "name": "1.0 (stable)",
+        "version": "1.0",
+        "url": "https://meta-pytorch.org/torchcodec/1.0/",
         "preferred": true
+    },
+    {
+        "name": "0.17",
+        "version": "0.17",
+        "url": "https://meta-pytorch.org/torchcodec/0.17/"
     },
     {
         "name": "0.16 (stable)",
