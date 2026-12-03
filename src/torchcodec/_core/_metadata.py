@@ -166,7 +166,7 @@ class VideoStreamMetadata(VideoStreamHeaderMetadata):
     None, the number of frames is calculated from the duration and the average fps.
     """
     average_fps: float | None
-    """Average fps of the stream. If a :term:`scan` was perfomed, this is
+    """Average fps of the stream. If a :term:`scan` was performed, this is
     computed from the number of frames and the duration of the stream.
     Otherwise we fall back to ``average_fps_from_header``.
     """
