@@ -589,7 +589,7 @@ def _detect_image_format_from_header(header: bytes) -> str:
 # Design note: the parameters of decode_image must apply to *all* codecs
 # uniformly. That's why all modes are supported by decode_image even though not
 # all codec would natively support all mode - e.g. jpeg has no alpha support, so
-# we prepend an opaque alpha channel as a post-processing step. As a resut, all
+# we prepend an opaque alpha channel as a post-processing step. As a result, all
 # codec-specific entry points like decode_jpeg, decode_png etc. must still
 # expose the same parameters that decode_image exposes. The codec-specific
 # parameters should live in the codec-specific entry points, e.g. decode_avif
