@@ -38,7 +38,7 @@ enum class OutputDtype : int64_t {
 };
 
 // Whether a decoder should output 8bit or 16bit data based on the user's
-// requeted dtype, and the source. This is assumed to be called on a decoder
+// requested dtype, and the source. This is assumed to be called on a decoder
 // that supports >8bit sources.
 inline bool should_output_uint16(
     OutputDtype output_dtype,
