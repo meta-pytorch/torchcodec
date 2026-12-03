@@ -77,7 +77,7 @@ def main() -> None:
         help=(
             "Comma-separated list of decoders to benchmark. "
             "Choices are: " + ", ".join(decoder_registry.keys()) + ". "
-            "To specify options, append a ':' and then value pairs seperated by a '+'. "
+            "To specify options, append a ':' and then value pairs separated by a '+'. "
             "For example, torchcodec_core:num_threads=1+color_conversion_library=filtergraph."
         ),
         type=str,
