@@ -32,7 +32,7 @@ endif()
 # *required*: if a codec's lib can't be found/fetched the build fails loudly,
 # telling the user how to opt out. This is controlled by:
 #   - TORCHCODEC_BUILD_IMAGE (catch-all, default ON)
-#   - TORCHCODEC_BUILD_{JPEG,PNG,WEBP,AVIF,GIF} (default AUTO = inherit catch-all)
+#   - TORCHCODEC_BUILD_{JPEG,PNG,WEBP,AVIF,GIF,HEIC} (default AUTO = inherit catch-all)
 # A codec set to OFF is not built; its decode_*() then raises an actionable error
 # at call time (see e.g. DecodeJpeg.cpp's !TORCHCODEC_ENABLE_JPEG stub), while importing
 # torchcodec still works. We default the flags here too so that direct `cmake`
