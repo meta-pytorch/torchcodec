@@ -301,7 +301,7 @@ OpsFrameOutput make_ops_frame_output(FrameOutput& frame) {
 
 // All elements of this tuple are tensors of the same leading dimension. The
 // tuple represents the frames for N total frames, where N is the dimension of
-// each stacked tensor. The elments are:
+// each stacked tensor. The elements are:
 //   1. Stacked tensor of data for all N frames. Each frame is also a
 //   multidimensional tensor.
 //   2. Tensor of N pts values in seconds, where each pts is a single
