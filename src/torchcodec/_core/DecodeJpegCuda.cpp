@@ -427,7 +427,7 @@ void CUDAJpegDecoder::decode_batched_hardware(
   // buffers *before* that work has run, thus potentially overriding buffers.
   // The bug is reproducible on H100, not on the A100 we tried. There's a test
   // for that: test_cuda_jpeg_waits_for_callers_stream. We force a CPU sync
-  // which is is essentially free today ONLY because decode_images() already
+  // which is essentially free today ONLY because decode_images() already
   // host-synchronizes `stream` before returning. If that trailing sync is
   // ever removed to make decoding asynchronous, the synx here turns into a real
   // stall that stops the CPU from running ahead, and it should be reconsidered.
@@ -567,7 +567,7 @@ void CUDAJpegDecoder::decode_software(
       // - add a cudaStreamSynchronize() between the CPU decoding and the
       //   CPU->GPU transfer.
       //
-      // Effectively, the sync means that before enqueing the CPU->GPU transfer
+      // Effectively, the sync means that before enqueuing the CPU->GPU transfer
       // of image i on buffer A, we wait for the completion of the CPU->GPU
       // transfer and GPU decoding work of image i-1 from buffer B. Which means
       // that buffer B will be safe to use by image i+1, *and* it still allows
