@@ -5,7 +5,7 @@
 # This source code is licensed under the BSD-style license found in the
 # LICENSE file in the root directory of this source tree.
 
-# This is taken and adapated from torchaudio, only keeping the parts relevant to
+# This is taken and adapted from torchaudio, only keeping the parts relevant to
 # linux.
 # ref: https://github.com/pytorch/audio/blob/main/.github/scripts/ffmpeg/build.sh
 #
@@ -132,7 +132,7 @@ if [[ "$(uname)" == Darwin ]]; then
 
     otool="/usr/bin/otool"
     # NOTE: miniconda has a version of otool and install_name_tool installed and we want
-    #       to use the default sytem version instead of the miniconda version since the miniconda
+    #       to use the default system version instead of the miniconda version since the miniconda
     #       version can produce inconsistent results
 
     # Attempt to use /usr/bin/otool as our default otool
