@@ -112,7 +112,7 @@ file via the :meth:`~torchcodec.encoders.AudioEncoder.to_file` method, or to
 raw bytes via :meth:`~torchcodec.encoders.AudioEncoder.to_tensor`.  For the
 purpose of this tutorial we'll use
 :meth:`~torchcodec.encoders.AudioEncoder.to_tensor`, so that we can easily
-re-decode the encoded samples and check their properies. The
+re-decode the encoded samples and check their properties. The
 :meth:`~torchcodec.encoders.AudioEncoder.to_file` method works very similarly.
 
 .. GENERATED FROM PYTHON SOURCE LINES 70-75
@@ -240,7 +240,7 @@ encoding options.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.030 seconds)
+   **Total running time of the script:** (0 minutes 0.029 seconds)
 
 
 .. _sphx_glr_download_generated_examples_encoding_audio_encoding.py:

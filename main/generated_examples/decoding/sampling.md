@@ -199,13 +199,13 @@ behaves exactly the same as a time-based samplers. For videos with variable
 fps however (as is often the case), relying on indices may under/over sample
 some regions in the video, which may lead to undersirable side effects when
 training a model. Using a time-based sampler ensures uniform sampling
-caracteristics along the time-dimension.
+characteristics along the time-dimension.
 
 ## Advanced parameters: sampling range
 
 Sometimes, we may not want to sample clips from an entire video. We may only
 be interested in clips that start within a smaller interval. In samplers, the
-`sampling_range_start` and `sampling_range_end` parmeters control the
+`sampling_range_start` and `sampling_range_end` parameters control the
 sampling range: they define where we allow clips to *start*. There are two
 important things to keep in mind:
 

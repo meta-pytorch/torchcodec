@@ -133,7 +133,7 @@ how much each one helped
 
 Video and Audio Encoding
 
-How encode audio and video streams (CPU and CUDA)
+How to encode audio and video streams (CPU and CUDA)
 
 [generated_examples/encoding/multi_stream_encoding.html](generated_examples/encoding/multi_stream_encoding.html)
 

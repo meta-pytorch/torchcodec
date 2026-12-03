@@ -89,7 +89,7 @@ print(decoder.metadata)
 #      performance, as we've reduced the downloading cost to 0.
 #   2. Download the entire video before decoding. This is the worst case
 #      that we want to avoid.
-#   3. Provde the URL directly to the :class:`~torchcodec.decoders.VideoDecoder` class, which will pass
+#   3. Provide the URL directly to the :class:`~torchcodec.decoders.VideoDecoder` class, which will pass
 #      the URL on to FFmpeg. Then FFmpeg will decide how much of the video to
 #      download before decoding.
 #
@@ -293,7 +293,7 @@ bench(decode_from_existing_open_file_object)
 # %%
 # Thankfully, the answer is both means of decoding from a local file take about
 # the same amount of time. This result means that in your own code, you can use
-# whichever method is more convienient. What this result implies is that the
+# whichever method is more convenient. What this result implies is that the
 # cost of actually reading and copying data dominates the cost of calling Python
 # methods while decoding.
 

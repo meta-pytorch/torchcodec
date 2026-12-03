@@ -230,7 +230,7 @@ Custom sample rate
 
 We can also decode the samples into a desired sample rate using the
 ``sample_rate`` parameter of :class:`~torchcodec.decoders.AudioDecoder`. The
-ouput will sound similar, but note that the number of samples greatly
+output will sound similar, but note that the number of samples greatly
 decreased:
 
 .. GENERATED FROM PYTHON SOURCE LINES 104-111
@@ -292,7 +292,7 @@ details.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.027 seconds)
+   **Total running time of the script:** (0 minutes 1.054 seconds)
 
 
 .. _sphx_glr_download_generated_examples_decoding_audio_decoding.py:

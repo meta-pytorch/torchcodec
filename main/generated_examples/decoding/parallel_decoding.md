@@ -159,7 +159,7 @@ sequential_time = report_stats(times, unit="s")
 ```
 
 ```
-median = 11.00s ± 0.06
+median = 10.75s ± 0.07
 ```
 
 ## Method 2: FFmpeg-based parallelism
@@ -187,8 +187,8 @@ print(f"Speedup compared to sequential: {speedup:.2f}x with {NUM_CPUS} FFmpeg th
 ```
 
 ```
-median = 4.23s ± 0.07
-Speedup compared to sequential: 2.60x with 11 FFmpeg threads.
+median = 4.45s ± 0.06
+Speedup compared to sequential: 2.41x with 11 FFmpeg threads.
 ```
 
 ## Method 3: multiprocessing
@@ -218,8 +218,8 @@ print(f"Speedup compared to sequential: {speedup:.2f}x with {NUM_CPUS} processes
 ```
 
 ```
-median = 4.37s ± 0.06
-Speedup compared to sequential: 2.52x with 11 processes.
+median = 4.32s ± 0.12
+Speedup compared to sequential: 2.49x with 11 processes.
 ```
 
 ## Method 4: Joblib multithreading
@@ -250,8 +250,8 @@ print(f"Speedup compared to sequential: {speedup:.2f}x with {NUM_CPUS} threads."
 ```
 
 ```
-median = 1.87s ± 0.06
-Speedup compared to sequential: 5.88x with 11 threads.
+median = 1.85s ± 0.08
+Speedup compared to sequential: 5.81x with 11 threads.
 ```
 
 ## Validation and correctness check
@@ -274,7 +274,7 @@ import shutil
 shutil.rmtree(temp_dir)
 ```
 
-**Total running time of the script:** (1 minutes 29.414 seconds)
+**Total running time of the script:** (1 minutes 28.732 seconds)
 
 [`Download Jupyter notebook: parallel_decoding.ipynb`](../../_downloads/1cff79ade5aa64baf192aceab5e06959/parallel_decoding.ipynb)
 

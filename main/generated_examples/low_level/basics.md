@@ -77,7 +77,7 @@ subprocess.run(
 ```
 device = 'cuda'
 
-CompletedProcess(args=['ffmpeg', '-y', '-hide_banner', '-loglevel', 'error', '-f', 'lavfi', '-i', 'testsrc2=size=1280x720:rate=30:duration=5', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-g', '30', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '/tmp/tmp1doaunbl/video.mp4'], returncode=0)
+CompletedProcess(args=['ffmpeg', '-y', '-hide_banner', '-loglevel', 'error', '-f', 'lavfi', '-i', 'testsrc2=size=1280x720:rate=30:duration=5', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-g', '30', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '/tmp/tmpx_n1lomm/video.mp4'], returncode=0)
 ```
 
 ## The three stages
@@ -207,7 +207,7 @@ subprocess.run(
 ```
 
 ```
-CompletedProcess(args=['ffmpeg', '-y', '-hide_banner', '-loglevel', 'error', '-i', '/tmp/tmp1doaunbl/video.mp4', '-i', '/tmp/tmp1doaunbl/audio.wav', '-c:v', 'copy', '-c:a', 'aac', '-shortest', '/tmp/tmp1doaunbl/av.mp4'], returncode=0)
+CompletedProcess(args=['ffmpeg', '-y', '-hide_banner', '-loglevel', 'error', '-i', '/tmp/tmpx_n1lomm/video.mp4', '-i', '/tmp/tmpx_n1lomm/audio.wav', '-c:v', 'copy', '-c:a', 'aac', '-shortest', '/tmp/tmpx_n1lomm/av.mp4'], returncode=0)
 ```
 
 Which streams to follow is specified at construction time of the
@@ -359,7 +359,7 @@ frame 75 is on screen at 2.5s, and starts at 2.5s
 
 If you're following more than one video stream, you can call `scan()` on
 each of them. You only pay the scan cost once, for the first stream: the other
-streams' scan resuts are cached and returned when you call scan on them.
+streams' scan results are cached and returned when you call scan on them.
 
 ### Keyframes
 
@@ -590,7 +590,7 @@ stream than the one it was decoded on.
 agent auto-tuned a low-level decoding pipeline by hill-climbing, which knobs
 mattered, and how it compared to an equally tuned `VideoDecoder`.
 
-**Total running time of the script:** (0 minutes 1.716 seconds)
+**Total running time of the script:** (0 minutes 1.559 seconds)
 
 [`Download Jupyter notebook: basics.ipynb`](../../_downloads/6982b776b242e8d98bf3991f1eabc245/basics.ipynb)
 

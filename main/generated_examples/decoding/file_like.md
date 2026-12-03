@@ -105,7 +105,7 @@ Let's first test three scenarios:
 > performance, as we've reduced the downloading cost to 0.
 > 2. Download the entire video before decoding. This is the worst case
 > that we want to avoid.
-> 3. Provde the URL directly to the [`VideoDecoder`](../../generated/torchcodec.decoders.VideoDecoder.html#torchcodec.decoders.VideoDecoder) class, which will pass
+> 3. Provide the URL directly to the [`VideoDecoder`](../../generated/torchcodec.decoders.VideoDecoder.html#torchcodec.decoders.VideoDecoder) class, which will pass
 > the URL on to FFmpeg. Then FFmpeg will decide how much of the video to
 > download before decoding.
 
@@ -152,13 +152,13 @@ bench(direct_url_to_ffmpeg)
 
 ```
 Decode from existing download:
-med = 195.71ms +- 0.75
+med = 194.50ms +- 1.12
 
 Download before decode:
-med = 1138.54ms +- 56.03
+med = 993.13ms +- 24.98
 
 Direct url to FFmpeg:
-med = 250.54ms +- 16.01
+med = 224.36ms +- 37.52
 ```
 
 Decoding the already downloaded video is clearly the fastest. Having to
@@ -193,7 +193,7 @@ bench(stream_while_decode)
 
 ```
 Stream while decode:
-med = 214.68ms +- 2.76
+med = 210.48ms +- 2.25
 ```
 
 Streaming the data through a file-like object is much faster than
@@ -319,15 +319,15 @@ bench(decode_from_existing_open_file_object)
 
 ```
 Decode from existing file path:
-med = 195.70ms +- 2.14
+med = 194.73ms +- 0.47
 
 Decode from existing open file object:
-med = 195.55ms +- 1.76
+med = 194.82ms +- 0.80
 ```
 
 Thankfully, the answer is both means of decoding from a local file take about
 the same amount of time. This result means that in your own code, you can use
-whichever method is more convienient. What this result implies is that the
+whichever method is more convenient. What this result implies is that the
 cost of actually reading and copying data dominates the cost of calling Python
 methods while decoding.
 
@@ -338,7 +338,7 @@ import shutil
 shutil.rmtree(temp_dir)
 ```
 
-**Total running time of the script:** (0 minutes 28.249 seconds)
+**Total running time of the script:** (0 minutes 25.820 seconds)
 
 [`Download Jupyter notebook: file_like.ipynb`](../../_downloads/f0caa5fce0f20da68647d009fb8dd8d0/file_like.ipynb)
 

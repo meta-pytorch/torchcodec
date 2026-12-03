@@ -4,7 +4,7 @@ In this example, we will describe the `seek_mode` parameter of the
 [`VideoDecoder`](../../generated/torchcodec.decoders.VideoDecoder.html#torchcodec.decoders.VideoDecoder) class.
 This parameter offers a trade-off between the speed of the
 [`VideoDecoder`](../../generated/torchcodec.decoders.VideoDecoder.html#torchcodec.decoders.VideoDecoder) creation, against the seeking
-accuracy of the retreived frames (i.e. in approximate mode, requesting the
+accuracy of the retrieved frames (i.e. in approximate mode, requesting the
 `i`'th frame may not necessarily return frame `i`).
 
 First, a bit of boilerplate: we'll download a short video from the web, and
@@ -91,14 +91,14 @@ bench(VideoDecoder, source=long_video_path, seek_mode="approximate")
 
 ```
 Creating a VideoDecoder object with seek_mode='exact' on a short video:
-med = 6.54ms +- 0.06
+med = 6.41ms +- 0.04
 Creating a VideoDecoder object with seek_mode='approximate' on a short video:
-med = 5.80ms +- 0.07
+med = 5.73ms +- 0.04
 
 Creating a VideoDecoder object with seek_mode='exact' on a long video:
-med = 75.47ms +- 0.77
+med = 74.25ms +- 0.99
 Creating a VideoDecoder object with seek_mode='approximate' on a long video:
-med = 8.30ms +- 0.04
+med = 8.24ms +- 0.10
 ```
 
 ## Performance: frame decoding and clip sampling
@@ -132,9 +132,9 @@ bench(sample_clips, seek_mode="approximate")
 
 ```
 Sampling clips with seek_mode='exact':
-med = 211.91ms +- 28.36
+med = 203.02ms +- 27.23
 Sampling clips with seek_mode='approximate':
-med = 137.83ms +- 28.18
+med = 144.31ms +- 26.96
 ```
 
 ## Accuracy: Metadata and frame retrieval
@@ -252,7 +252,7 @@ is usually the case when doing clip sampling, consider using "approximate".
 shutil.rmtree(temp_dir)
 ```
 
-**Total running time of the script:** (0 minutes 24.382 seconds)
+**Total running time of the script:** (0 minutes 24.158 seconds)
 
 [`Download Jupyter notebook: approximate_mode.ipynb`](../../_downloads/4bf13eb02a73a239a7e7af99b5c000a9/approximate_mode.ipynb)
 

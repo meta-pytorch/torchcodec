@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>DecoderTransform &#8212; TorchCodec 1.1.0.dev20261202+cu132 Documentation</title>
+    <title>DecoderTransform &#8212; TorchCodec 1.1.0.dev20261203+cu132 Documentation</title>
   
   
   
@@ -42,7 +42,7 @@
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script src="../_static/documentation_options.js?v=b9b90466"></script>
+    <script src="../_static/documentation_options.js?v=a9fc3ca8"></script>
     <script src="../_static/doctools.js?v=888ff710"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -1211,7 +1211,7 @@ returning the decoded frame.  Applying decoder transforms to frames
 should be both faster and more memory efficient than receiving normally
 decoded frames and applying the same kind of transform.</p>
 <p>Most <code class="docutils literal notranslate"><span class="pre">DecoderTransform</span></code> objects have a complementary transform in TorchVision,
-specificially in <a class="reference external" href="https://docs.pytorch.org/vision/stable/transforms.html">torchvision.transforms.v2</a>.
+specifically in <a class="reference external" href="https://docs.pytorch.org/vision/stable/transforms.html">torchvision.transforms.v2</a>.
 For such transforms, we ensure that:</p>
 <blockquote>
 <div><ol class="arabic simple">
@@ -1580,7 +1580,7 @@ not be able to tell the difference.</p></li>
        "headline": "DecoderTransform",
        "description": "PyTorch Documentation. Explore PyTorch, an open-source machine learning library that accelerates the path from research prototyping to production deployment.",
        "url": "/generated/torchcodec.transforms.DecoderTransform.html",
-       "articleBody": "DecoderTransform# class torchcodec.transforms.DecoderTransform[source]# Base class for all decoder transforms. A decoder transform is a transform that is applied by the decoder before returning the decoded frame. Applying decoder transforms to frames should be both faster and more memory efficient than receiving normally decoded frames and applying the same kind of transform. Most DecoderTransform objects have a complementary transform in TorchVision, specificially in torchvision.transforms.v2. For such transforms, we ensure that: The names are the same. Default behaviors are the same. The parameters for the DecoderTransform object are a subset of the TorchVision Transform object. Parameters with the same name control the same behavior and accept a subset of the same types. The difference between the frames returned by a decoder transform and the complementary TorchVision transform are such that a model should not be able to tell the difference. Examples using DecoderTransform: TorchCodec Performance Tips and Best Practices TorchCodec Performance Tips and Best Practices Decoder Transforms: Applying transforms during decoding Decoder Transforms: Applying transforms during decoding",
+       "articleBody": "DecoderTransform# class torchcodec.transforms.DecoderTransform[source]# Base class for all decoder transforms. A decoder transform is a transform that is applied by the decoder before returning the decoded frame. Applying decoder transforms to frames should be both faster and more memory efficient than receiving normally decoded frames and applying the same kind of transform. Most DecoderTransform objects have a complementary transform in TorchVision, specifically in torchvision.transforms.v2. For such transforms, we ensure that: The names are the same. Default behaviors are the same. The parameters for the DecoderTransform object are a subset of the TorchVision Transform object. Parameters with the same name control the same behavior and accept a subset of the same types. The difference between the frames returned by a decoder transform and the complementary TorchVision transform are such that a model should not be able to tell the difference. Examples using DecoderTransform: TorchCodec Performance Tips and Best Practices TorchCodec Performance Tips and Best Practices Decoder Transforms: Applying transforms during decoding Decoder Transforms: Applying transforms during decoding",
        "author": {
          "@type": "Organization",
          "name": "PyTorch Contributors",

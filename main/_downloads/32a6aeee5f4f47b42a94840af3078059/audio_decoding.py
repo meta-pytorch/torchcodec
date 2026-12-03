@@ -99,7 +99,7 @@ play_5s(samples)
 #
 # We can also decode the samples into a desired sample rate using the
 # ``sample_rate`` parameter of :class:`~torchcodec.decoders.AudioDecoder`. The
-# ouput will sound similar, but note that the number of samples greatly
+# output will sound similar, but note that the number of samples greatly
 # decreased:
 
 decoder = AudioDecoder(raw_audio_bytes, sample_rate=16_000)

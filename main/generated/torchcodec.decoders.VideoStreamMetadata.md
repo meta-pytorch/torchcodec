@@ -19,7 +19,7 @@ Build your own decoding pipeline
 
 average_fps*: [float](https://docs.python.org/3/builtins/functions.html#float) | [None](https://docs.python.org/3/builtins/constants.html#None)*
 
-Average fps of the stream. If a [scan](../glossary.html#term-scan) was perfomed, this is
+Average fps of the stream. If a [scan](../glossary.html#term-scan) was performed, this is
 computed from the number of frames and the duration of the stream.
 Otherwise we fall back to `average_fps_from_header`.
 

@@ -201,14 +201,14 @@ and TorchVision [`Transform`](https://docs.pytorch.org/vision/stable/generated/t
 Note
 
 Applying the exact same transforms during training and inference is
-important for model perforamnce. For example, if you use decoder
+important for model performance. For example, if you use decoder
 transforms to resize frames during training, you should also use decoder
 transforms to resize frames during inference. We provide the similarity
 guarantees to mitigate the harm when the two techniques are
 *unintentionally* mixed. That is, if you use decoder transforms to resize
 frames during training, but use TorchVisions's
 [`Resize`](https://docs.pytorch.org/vision/stable/generated/torchvision.transforms.v2.Resize.html#torchvision.transforms.v2.Resize) during inference, our guarantees
-mitigate the harm to model performance. But we **reccommend against** this kind of
+mitigate the harm to model performance. But we **recommend against** this kind of
 mixing.
 
 It is appropriate and expected to use some decoder transforms and some TorchVision
@@ -336,8 +336,8 @@ print(f"torchvision transform: {bench(sample_torchvision_transforms, num_threads
 ```
 
 ```
-decoder transforms: times_med = 3786.43ms +- 46.23
-torchvision transform: times_med = 5008.37ms +- 164.08
+decoder transforms: times_med = 2966.17ms +- 54.01
+torchvision transform: times_med = 4592.91ms +- 85.34
 ```
 
 The reason is that FFmpeg is applying the decoder transforms in parallel.
@@ -351,13 +351,13 @@ print(f"torchvision transform: {bench(sample_torchvision_transforms, num_threads
 ```
 
 ```
-decoder transforms: times_med = 11091.41ms +- 193.55
-torchvision transform: times_med = 13119.75ms +- 93.41
+decoder transforms: times_med = 10738.55ms +- 18.04
+torchvision transform: times_med = 12781.17ms +- 3.87
 ```
 
 In brief, our performance guidance is:
 
-> 1. If you are applying a transform pipeline that signficantly reduces
+> 1. If you are applying a transform pipeline that significantly reduces
 > the dimensions of your input frames and memory efficiency matters, use
 > decoder transforms.
 > 2. If you are using multiple FFmpeg threads, decoder transforms may be
@@ -369,7 +369,7 @@ In brief, our performance guidance is:
 shutil.rmtree(temp_dir)
 ```
 
-**Total running time of the script:** (2 minutes 35.811 seconds)
+**Total running time of the script:** (2 minutes 27.914 seconds)
 
 [`Download Jupyter notebook: transforms.ipynb`](../../_downloads/f189e474be55fc74900ac94fda37f6f0/transforms.ipynb)
 

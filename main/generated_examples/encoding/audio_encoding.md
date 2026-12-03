@@ -62,7 +62,7 @@ file via the [`to_file()`](../../generated/torchcodec.encoders.AudioEncoder.html
 raw bytes via [`to_tensor()`](../../generated/torchcodec.encoders.AudioEncoder.html#torchcodec.encoders.AudioEncoder.to_tensor). For the
 purpose of this tutorial we'll use
 [`to_tensor()`](../../generated/torchcodec.encoders.AudioEncoder.html#torchcodec.encoders.AudioEncoder.to_tensor), so that we can easily
-re-decode the encoded samples and check their properies. The
+re-decode the encoded samples and check their properties. The
 [`to_file()`](../../generated/torchcodec.encoders.AudioEncoder.html#torchcodec.encoders.AudioEncoder.to_file) method works very similarly.
 
 ```
@@ -127,7 +127,7 @@ AudioSamples:
 Check the docstring of the encoding methods to learn about the different
 encoding options.
 
-**Total running time of the script:** (0 minutes 0.030 seconds)
+**Total running time of the script:** (0 minutes 0.029 seconds)
 
 [`Download Jupyter notebook: audio_encoding.ipynb`](../../_downloads/11ef1d93158a89ea05a303d1d7c2cc02/audio_encoding.ipynb)
 

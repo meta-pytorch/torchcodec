@@ -65,7 +65,7 @@ encoder = AudioEncoder(samples=samples, sample_rate=sample_rate)
 # raw bytes via :meth:`~torchcodec.encoders.AudioEncoder.to_tensor`.  For the
 # purpose of this tutorial we'll use
 # :meth:`~torchcodec.encoders.AudioEncoder.to_tensor`, so that we can easily
-# re-decode the encoded samples and check their properies. The
+# re-decode the encoded samples and check their properties. The
 # :meth:`~torchcodec.encoders.AudioEncoder.to_file` method works very similarly.
 
 encoded_samples = encoder.to_tensor(format="mp3")
