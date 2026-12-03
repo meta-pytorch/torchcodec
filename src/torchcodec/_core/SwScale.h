@@ -56,7 +56,7 @@ class SwScale {
   // SIMD ops. It typically reads past the linesize on each row, which is fine
   // for all rows except the last one, where this is at best UB, at worst a
   // segfault. IMHO this qualifies as a bug in swscale, and FWIW we fixed the
-  // exact same familiy of bugs in torch
+  // exact same family of bugs in torch
   // https://github.com/pytorch/pytorch/pull/179814!
   // There's no non-regression test for that because it'd be too difficult to
   // trigger, but context can be found in D120434423 and
