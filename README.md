@@ -104,7 +104,7 @@ image = decode_image("path/to/image.jpg")  # uint8 tensor of shape [C, H, W]
 # Or use the format-specific decoders, e.g. to decode JPEGs on GPU:
 image = decode_jpeg("path/to/image.jpg", device="cuda")
 
-# JPEG and PNG encoding. JPEGEncoder also supports CUDA encoding!
+# JPEG and PNG encoding. JpegEncoder also supports CUDA encoding!
 JpegEncoder(image).to_file("output.jpg")  # also .to_tensor() and .to_file_like()
 ```
 
@@ -215,7 +215,7 @@ The following table indicates the compatibility between versions of
 | `torchcodec`       | `torch`            | Python              |
 | ------------------ | ------------------ | ------------------- |
 | `main` / `nightly` | `main` / `nightly` | `>=3.11`, `<=3.15`  |
-| `1.0 `             | `>=2.11`           | `>=3.11`, `<=3.15`  |
+| `1.0`              | `>=2.11`           | `>=3.11`, `<=3.15`  |
 | `0.17`             | `>=2.11`           | `>=3.10`, `<=3.14`  |
 | `0.16`             | `>=2.11`           | `>=3.10`, `<=3.14`  |
 
