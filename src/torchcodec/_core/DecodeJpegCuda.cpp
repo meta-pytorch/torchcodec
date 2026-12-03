@@ -326,6 +326,10 @@ CUDAJpegDecoder::allocate_output(
   STD_TORCH_CHECK(
       status == NVJPEG_STATUS_SUCCESS, "Failed to get image info: ", status);
   STD_TORCH_CHECK(
+      source_channels != 4,
+      "CUDA JPEG decoding does not support four-component JPEG images "
+      "(such as CMYK or YCCK). Decode on CPU instead.");
+  STD_TORCH_CHECK(
       subsampling != NVJPEG_CSS_UNKNOWN, "Unknown chroma subsampling");
 
   nvjpegOutputFormat_t output_format;
