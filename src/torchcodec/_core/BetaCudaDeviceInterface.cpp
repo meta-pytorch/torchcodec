@@ -395,7 +395,7 @@ std::optional<cudaVideoSurfaceFormat> get_nvdec_surface_format(
   }
 
   // The preferred_format heuristic tries to take a shortcut that might cause us
-  // to miss valid formats. We fallabck here:
+  // to miss valid formats. We fallback here:
   // if source is 8bit we can try the 8bit surface.
   // if surface is 8bit we can try the 16bit surface.
 
@@ -1081,7 +1081,7 @@ UniqueAVFrame BetaCudaDeviceInterface::convert_cuda_frame_to_av_frame(
   av_frame->pts = disp_info.timestamp;
 
   // TODONVDEC P2: We compute the duration based on average frame rate info, so
-  // so if the video has variable frame rate, the durations may be off. We
+  // if the video has variable frame rate, the durations may be off. We
   // should try to see if we can set the duration more accurately. Unfortunately
   // it's not given by dispInfo. One option would be to set it based on the pts
   // difference between consecutive frames, if the next frame is already
