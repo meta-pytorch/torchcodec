@@ -13,7 +13,7 @@ In this example, we will describe the ``seek_mode`` parameter of the
 :class:`~torchcodec.decoders.VideoDecoder` class.
 This parameter offers a trade-off between the speed of the
 :class:`~torchcodec.decoders.VideoDecoder` creation, against the seeking
-accuracy of the retreived frames (i.e. in approximate mode, requesting the
+accuracy of the retrieved frames (i.e. in approximate mode, requesting the
 ``i``'th frame may not necessarily return frame ``i``).
 """
 
