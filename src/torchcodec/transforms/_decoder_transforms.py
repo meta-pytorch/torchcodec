@@ -22,7 +22,7 @@ class DecoderTransform(ABC):
     decoded frames and applying the same kind of transform.
 
     Most ``DecoderTransform`` objects have a complementary transform in TorchVision,
-    specificially in `torchvision.transforms.v2 <https://docs.pytorch.org/vision/stable/transforms.html>`_.
+    specifically in `torchvision.transforms.v2 <https://docs.pytorch.org/vision/stable/transforms.html>`_.
     For such transforms, we ensure that:
 
       1. The names are the same.
