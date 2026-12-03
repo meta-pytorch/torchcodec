@@ -51,7 +51,7 @@ struct VideoStreamOptions {
 
   // By default we have to use filtergraph, as it is more general. We can only
   // use swscale when we have met strict requirements. See
-  // CpuDeviceInterface::initialze() for the logic.
+  // CpuDeviceInterface::initialize() for the logic.
   ColorConversionLibrary color_conversion_library =
       ColorConversionLibrary::FILTERGRAPH;
 

@@ -18,7 +18,7 @@ We achieve these capabilities through:
 * Relying on `FFmpeg <https://www.ffmpeg.org/>`_ to do the video and audio
   decoding / encoding. TorchCodec uses the version of FFmpeg you already have
   installed. FFmpeg is a mature library with broad coverage available on most
-  systems. It is, however, not easy to use.  TorchCodec abstracts FFmpeg's
+  systems. It is, however, not easy to use. TorchCodec abstracts FFmpeg's
   complexity to ensure it is used correctly and efficiently. FFmpeg is optional:
   the image decoders and encoders don't need it.
 * Returning data as PyTorch tensors, ready to be fed into PyTorch transforms
@@ -170,7 +170,7 @@ Encoding
         :link: generated_examples/encoding/multi_stream_encoding.html
         :link-type: url
 
-        How encode audio and video streams (CPU and CUDA)
+        How to encode audio and video streams (CPU and CUDA)
 
      .. grid-item-card:: :octicon:`file-code;1em`
         Image Encoding

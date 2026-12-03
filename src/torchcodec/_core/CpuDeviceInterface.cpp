@@ -186,7 +186,7 @@ ColorConversionLibrary CpuDeviceInterface::get_color_conversion_library(
   //
   // Note that we treat the transform limitation differently from the width
   // limitation. That is, we consider the transforms being compatible with
-  // swscale as a hard requirement. If the transforms are not compatiable,
+  // swscale as a hard requirement. If the transforms are not compatible,
   // then we will end up not applying the transforms, and that is wrong.
   //
   // The width requirement, however, is a soft requirement. Even if we don't
@@ -240,7 +240,7 @@ void CpuDeviceInterface::convert_video_av_frame_to_frame_output(
   //      in the stream  metadata.
   //
   // Both cases cause problems for our batch APIs, as we allocate
-  // FrameBatchOutputs based on the the stream metadata. But single-frame APIs
+  // FrameBatchOutputs based on the stream metadata. But single-frame APIs
   // can still work in such situations, so they should.
   auto input_dims = FrameDims(av_frame.height, av_frame.width);
   auto output_dims = resized_output_dims_.value_or(input_dims);

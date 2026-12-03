@@ -183,14 +183,14 @@ assert (abs_diff <= 1).float().mean() >= 0.998
 # .. note::
 #
 #     Applying the exact same transforms during training and inference is
-#     important for model perforamnce. For example, if you use decoder
+#     important for model performance. For example, if you use decoder
 #     transforms to resize frames during training, you should also use decoder
 #     transforms to resize frames during inference. We provide the similarity
 #     guarantees to mitigate the harm when the two techniques are
 #     *unintentionally* mixed. That is, if you use decoder transforms to resize
 #     frames during training, but use TorchVisions's
 #     :class:`~torchvision.transforms.v2.Resize` during inference, our guarantees
-#     mitigate the harm to model performance. But we **reccommend against** this kind of
+#     mitigate the harm to model performance. But we **recommend against** this kind of
 #     mixing.
 #
 #     It is appropriate and expected to use some decoder transforms and some TorchVision
@@ -331,7 +331,7 @@ print(f"torchvision transform: {bench(sample_torchvision_transforms, num_threads
 # %%
 # In brief, our performance guidance is:
 #
-#    1. If you are applying a transform pipeline that signficantly reduces
+#    1. If you are applying a transform pipeline that significantly reduces
 #       the dimensions of your input frames and memory efficiency matters, use
 #       decoder transforms.
 #    2. If you are using multiple FFmpeg threads, decoder transforms may be

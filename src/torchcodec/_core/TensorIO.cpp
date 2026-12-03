@@ -89,7 +89,7 @@ int TensorWriteIO::write(const uint8_t* buf, int size) {
         MAX_TENSOR_SIZE,
         " bytes. If you think this should be supported, please report.");
 
-    // We double the size of the outpout tensor. Calling cat() may not be the
+    // We double the size of the output tensor. Calling cat() may not be the
     // most efficient, but it's simple.
     tensor_context_.data =
         stable_cat({tensor_context_.data, tensor_context_.data}, 0);

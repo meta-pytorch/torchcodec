@@ -346,7 +346,7 @@ print(f"frame {i} is on screen at {seconds}s, and starts at {index.pts_seconds[i
 #
 # If you're following more than one video stream, you can call :meth:`scan` on
 # each of them. You only pay the scan cost once, for the first stream: the other
-# streams' scan resuts are cached and returned when you call scan on them.
+# streams' scan results are cached and returned when you call scan on them.
 #
 # .. _low_level_keyframes:
 #

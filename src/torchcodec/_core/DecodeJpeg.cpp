@@ -172,7 +172,7 @@ void skip_input_data_cb(j_decompress_ptr jpeg_ctx, long num_bytes) {
   }
   if (jpeg_ctx->src->bytes_in_buffer < static_cast<size_t>(num_bytes)) {
     // libjpeg requested to skip more data than is available. This path isn't
-    // exercized in our tests.
+    // exercised in our tests.
     // In TorchVision this would return a fake EOI, but that's inconsistent with
     // our fill_input_buffer_cb, which treats truncated JPEGs as an error.
     // So we error here too.
@@ -327,7 +327,7 @@ void decode_rows(
 // object that needs a non-trivial destructor). We previously had both the
 // setjmp() and the tensor declaration within decode_jpeg(), with the
 // read_header_and_start() and decode_rows() inlined there, and we would get a
-// segault in the test_truncated_jpeg_raises() test:
+// segfault in the test_truncated_jpeg_raises() test:
 //
 // ```
 // decode_jpeg():  (bad, UB territory)

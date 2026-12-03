@@ -17,10 +17,10 @@ namespace facebook::torchcodec {
 // contexts creation of which is expensive. The cache mechanism is as follows:
 // 1. 'PerGpuCache' provides a dynamic cache with the specified maximum capacity
 //    for the given number of GPUs.
-// 2. When stream object (e.g. SingleStreamDecoder) is destoyed cachable object
-//    must be released to the cache. Cache will accept the object if it is not
-//    full.
-// 3. When stream object (e.g. SingleStreamDecoder) is created cachable object
+// 2. When stream object (e.g. SingleStreamDecoder) is destroyed cacheable
+//    object must be released to the cache. Cache will accept the object if it
+//    is not full.
+// 3. When stream object (e.g. SingleStreamDecoder) is created cacheable object
 //    must be first queried from the cache. If the cache is empty then new
 //    object must be created.
 

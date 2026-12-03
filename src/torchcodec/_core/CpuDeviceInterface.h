@@ -128,7 +128,7 @@ class CpuDeviceInterface : public DeviceInterface {
   // frame unchanged. We supply such a filter because we can't supply just the
   // empty-string; we must supply SOME filter.
   //
-  // See also [Tranform and Format Conversion Order] for more on filters.
+  // See also [Transform and Format Conversion Order] for more on filters.
   std::string filters_ = "copy";
 
   // Values set during initialization and referred to in

@@ -13,7 +13,7 @@ guidelines](https://docs.github.com/en/pull-requests/collaborating-with-pull-req
 ### Installing dependencies
 
 The instructions below assume you are using a conda environment, but the steps
-are easily adaptable to other kind of virtual environments. To build, run and
+are easily adaptable to other kinds of virtual environments. To build, run and
 test locally you will need the following dependencies:
 
 - A C++ compiler+linker. This is typically available on a baseline Linux
@@ -55,16 +55,17 @@ pip install -e ".[dev]" --no-build-isolation -vv
 ### Image decoder build options
 
 By default, TorchCodec builds all of its image decoders (currently jpeg, png,
-avif, webp, and gif) and **requires** them: if a codec's library can't be found,
+avif, webp, gif, and heic) and **requires** them: if a codec's library can't be found,
 the build fails.
 
-The libraries that need to be externally sourced are libjpeg, libpng, and
-libwebp (TorchCodec will provide libavif and giflib). You can typically install
-them via `conda install libjpeg-turbo libpng libwebp -c conda-forge`.
+The libraries that need to be externally sourced are libjpeg, libpng,
+libwebp, and libheif (TorchCodec will provide libavif and giflib). You can
+typically install them via
+`conda install libjpeg-turbo libpng libwebp libheif -c conda-forge`.
 
 You can opt-out from building all the image decoders by setting
 `TORCHCODEC_BUILD_IMAGE=0`, or from building individual image decoders by
-setting one of `TORCHCODEC_BUILD_{JPEG,PNG,WEBP,AVIF,GIF}=0`. To build a single
+setting one of `TORCHCODEC_BUILD_{JPEG,PNG,WEBP,AVIF,GIF,HEIC}=0`. To build a single
 image decoder, e.g. jpeg, set `TORCHCODEC_BUILD_IMAGE=0
 TORCHCODEC_BUILD_JPEG=1`.
 
@@ -134,7 +135,7 @@ Run `make clean` from time to time if you encounter issues.
 
 ### Serving docs locally (if building from a GPU env)
 
-If you're developing locally, you can just open the generated `index.html`file
+If you're developing locally, you can just open the generated `index.html` file
 in your browser.
 
 If instead you're using a remote machine, you can use a combination of a simple

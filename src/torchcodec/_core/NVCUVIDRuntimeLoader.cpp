@@ -145,7 +145,7 @@ T* bind_function(const char* function_name) {
 
 bool load_library() {
   // Helper that just calls dlopen or equivalent on Windows. In a separate
-  // function because of the #ifdef uglyness.
+  // function because of the #ifdef ugliness.
 #if defined(WIN64) || defined(_WIN64)
 #ifdef UNICODE
   static LPCWSTR nvcuvidDll = L"nvcuvid.dll";
