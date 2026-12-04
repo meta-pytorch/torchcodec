@@ -1796,6 +1796,49 @@ class TestEncoder:
         decoded = AudioDecoder(file_like.get_encoded_data()).get_all_samples()
         torch.testing.assert_close(decoded.data, source_samples, rtol=0, atol=1e-4)
 
+    @pytest.mark.parametrize("failure", ("raise", "return_none"))
+    def test_to_file_like_write_error_gc(self, failure):
+        # If write() fails, the error must surface as a RuntimeError, and
+        # destroying the encoder afterwards must not terminate the process.
+        # Run in a subprocess, since a failure there is an abort.
+        script = f"""
+import gc
+
+import torch
+from torchcodec.encoders import Encoder
+
+
+class FailingWriter:
+    def write(self, data):
+        if {failure!r} == "raise":
+            raise OSError(28, "No space left on device")
+
+    def seek(self, offset, whence=0):
+        return 0
+
+
+enc = Encoder()
+audio = enc.add_audio(sample_rate=16000, num_channels=1)
+try:
+    enc.open_file_like(FailingWriter(), format="wav")
+    audio.add_samples(torch.zeros(1, 1600))
+    enc.close()
+except RuntimeError:
+    pass
+else:
+    raise AssertionError("write() failure did not raise")
+del enc, audio
+gc.collect()
+print("ok")
+"""
+        result = subprocess.run(
+            [sys.executable, "-c", script],
+            capture_output=True,
+            text=True,
+        )
+        assert result.returncode == 0, result.stderr
+        assert result.stdout.strip() == "ok"
+
     def test_to_file_like_real_file_video(self, tmp_path):
         """Test to_file_like with a real file opened in binary write mode."""
         source_decoder = VideoDecoder(str(TEST_SRC_2_720P.path))
