@@ -324,6 +324,11 @@ def get_frames_at_indices(
     else:
         # Convert list to tensor for dispatch
         frame_indices = torch.tensor(frame_indices)
+        if frame_indices.numel() == 0:
+            # An empty list becomes a float32 tensor, which the op rejects.
+            # We don't set dtype=int64 above because that would silently
+            # truncate float indices instead of raising.
+            frame_indices = frame_indices.to(torch.int64)
     return _get_frames_at_indices_tensor_input(decoder, frame_indices=frame_indices)
 
 
