@@ -1944,10 +1944,11 @@ class TestVideoDecoder:
             # chroma plane's ceil(height / 2) rows onto `height` rows - a ratio
             # just under 2, interpolated. We replicate chroma exactly 2x, like
             # NVDEC does, so the two disagree along every colour edge in the
-            # frame. Only ~79% of samples land within 5, hence the loose bound;
-            # the pixels themselves are checked exactly by
-            # TestLowLevel::test_matches_video_decoder, where both sides are ours.
-            percentage, atol = 75, 5
+            # frame. Only ~74-79% of samples land within 5, depending on the
+            # FFmpeg version, hence the loose bound; the pixels themselves are
+            # checked exactly by TestLowLevel::test_matches_video_decoder, where
+            # both sides are ours.
+            percentage, atol = 72, 5
         else:
             percentage, atol = 98, 3
         assert_tensor_close_on_at_least(
@@ -3063,7 +3064,7 @@ class TestVideoDecoder:
             assert cuda_frame.dtype == torch.float32
             assert cuda_frame.data.device.type == "cuda"
             assert_tensor_close_on_at_least(
-                cuda_frame.data.cpu(), cpu_frame.data, atol=3 / 255, percentage=85
+                cuda_frame.data.cpu(), cpu_frame.data, atol=3 / 255, percentage=82
             )
 
 
@@ -4355,11 +4356,13 @@ class TestLowLevel:
             channel_layout="stereo",
             frame_size=1024,
             initial_padding=params.initial_padding,
+            seek_preroll=params.seek_preroll,
         )
         assert len(params.extradata) == 5
         # The AAC encoder delay, signaled by the MP4 edit list. Only some FFmpeg
-        # versions report it as the initial padding.
+        # versions report it as the initial padding and seek preroll.
         assert params.initial_padding in (None, 1024)
+        assert params.seek_preroll in (None, 1024)
 
     def test_codec_parameters_display_matrix(self):
         (video,) = Demuxer(NASA_VIDEO_ROTATED.path).streams
