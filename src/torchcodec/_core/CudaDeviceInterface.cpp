@@ -203,6 +203,8 @@ UniqueAVFrame CudaDeviceInterface::maybe_convert_av_frame_to_nv12_or_rgb24(
       av_frame.width,
       av_frame.height,
       frame_format,
+      av_frame.colorspace,
+      av_frame.color_range,
       av_frame.sample_aspect_ratio,
       av_frame.width,
       av_frame.height,

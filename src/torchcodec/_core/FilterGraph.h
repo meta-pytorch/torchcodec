@@ -15,6 +15,8 @@ struct FiltersConfig {
   int input_width = 0;
   int input_height = 0;
   AVPixelFormat input_format = AV_PIX_FMT_NONE;
+  AVColorSpace input_colorspace = AVCOL_SPC_UNSPECIFIED;
+  AVColorRange input_color_range = AVCOL_RANGE_UNSPECIFIED;
   AVRational input_aspect_ratio = {0, 0};
   int output_width = 0;
   int output_height = 0;
@@ -30,6 +32,8 @@ struct FiltersConfig {
       int input_width,
       int input_height,
       AVPixelFormat input_format,
+      AVColorSpace input_colorspace,
+      AVColorRange input_color_range,
       AVRational input_aspect_ratio,
       int output_width,
       int output_height,
