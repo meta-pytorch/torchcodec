@@ -3765,6 +3765,12 @@ class TestAudioDecoder:
                 # which causes SwrContext to fail to initialize.
                 decoder.get_all_samples()
 
+    @pytest.mark.parametrize("asset", (SINE_MONO_S32, NASA_AUDIO_MP3))
+    @pytest.mark.parametrize("sample_rate", (0, -1))
+    def test_sample_rate_errors(self, asset, sample_rate):
+        with pytest.raises(RuntimeError, match="sample_rate must be > 0"):
+            AudioDecoder(asset.path, sample_rate=sample_rate)
+
 
 class TestWavDecoder:
 
