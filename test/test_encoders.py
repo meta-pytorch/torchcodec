@@ -1787,6 +1787,56 @@ class TestEncoder:
         decoded = AudioDecoder(file_like.get_encoded_data()).get_all_samples()
         torch.testing.assert_close(decoded.data, source_samples, rtol=0, atol=1e-4)
 
+    @pytest.mark.parametrize("format", ("mp4", "wav", "flac"))
+    def test_to_file_like_partial_writes(self, format):
+        # A write() that accepts fewer bytes than it was given must not lose
+        # data: the output has to match what a full-write file-like produces.
+        class PartialWriter:
+            def __init__(self, max_chunk):
+                self.data = bytearray()
+                self.position = 0
+                self.max_chunk = max_chunk
+
+            def write(self, data):
+                chunk = bytes(data[: self.max_chunk])
+                end = self.position + len(chunk)
+                if end > len(self.data):
+                    self.data.extend(b"\x00" * (end - len(self.data)))
+                self.data[self.position : end] = chunk
+                self.position = end
+                return len(chunk)
+
+            def seek(self, offset, whence=0):
+                if whence == 0:
+                    self.position = offset
+                elif whence == 1:
+                    self.position += offset
+                else:
+                    self.position = len(self.data) + offset
+                return self.position
+
+        gen = torch.Generator().manual_seed(0)
+        frames = torch.randint(0, 256, (5, 3, 64, 96), dtype=torch.uint8, generator=gen)
+        samples = torch.rand(2, 16000, generator=gen) * 2 - 1
+
+        def encode(file_like):
+            enc = Encoder()
+            if format == "mp4":
+                stream = enc.add_video(height=64, width=96, frame_rate=25)
+                enc.open_file_like(file_like, format=format)
+                stream.add_frames(frames)
+            else:
+                stream = enc.add_audio(sample_rate=16000, num_channels=2)
+                enc.open_file_like(file_like, format=format)
+                stream.add_samples(samples)
+            enc.close()
+
+        reference = PartialWriter(max_chunk=10**9)
+        encode(reference)
+        partial = PartialWriter(max_chunk=1000)
+        encode(partial)
+        assert bytes(partial.data) == bytes(reference.data)
+
     def test_to_file_like_real_file_video(self, tmp_path):
         """Test to_file_like with a real file opened in binary write mode."""
         source_decoder = VideoDecoder(str(TEST_SRC_2_720P.path))
