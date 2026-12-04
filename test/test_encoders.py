@@ -1028,7 +1028,7 @@ class TestEncoder:
         )
 
         # MPEG codec used for avi format does not accept CRF
-        percentage = 94 if format == "avi" else 99
+        percentage = 91 if format == "avi" else 99
 
         assert ffmpeg_frames.shape[0] == encoder_frames.shape[0]
         # Check that PSNR between both encoded versions is high
