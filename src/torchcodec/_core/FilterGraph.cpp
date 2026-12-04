@@ -19,6 +19,8 @@ FiltersConfig::FiltersConfig(
     int input_width,
     int input_height,
     AVPixelFormat input_format,
+    AVColorSpace input_colorspace,
+    AVColorRange input_color_range,
     AVRational input_aspect_ratio,
     int output_width,
     int output_height,
@@ -29,6 +31,8 @@ FiltersConfig::FiltersConfig(
     : input_width(input_width),
       input_height(input_height),
       input_format(input_format),
+      input_colorspace(input_colorspace),
+      input_color_range(input_color_range),
       input_aspect_ratio(input_aspect_ratio),
       output_width(output_width),
       output_height(output_height),
@@ -45,6 +49,8 @@ bool FiltersConfig::operator==(const FiltersConfig& other) const {
   return input_width == other.input_width &&
       input_height == other.input_height &&
       input_format == other.input_format &&
+      input_colorspace == other.input_colorspace &&
+      input_color_range == other.input_color_range &&
       output_width == other.output_width &&
       output_height == other.output_height &&
       output_format == other.output_format &&

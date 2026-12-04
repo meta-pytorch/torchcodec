@@ -5293,6 +5293,49 @@ class TestLowLevel:
             assert got.data.shape == ref.data.shape
             torch.testing.assert_close(got.data, ref.data, atol=0, rtol=0)
 
+    @needs_ffmpeg_cli
+    @pytest.mark.parametrize("untagged_field", ("colorspace", "color_range"))
+    @pytest.mark.parametrize("tagged_first", (True, False))
+    @pytest.mark.parametrize("device", _low_level_devices())
+    def test_color_converter_reused_across_color_tags(
+        self, tmp_path, untagged_field, tagged_first, device
+    ):
+        # A ColorConverter must be re-usable across videos with different
+        # characteristics. We had a bug where a converter first used with a
+        # given colorspace or colorrange tag would re-apply that same tag to
+        # subsequent videos that didn't specify it, producing incorrect output.
+        def make_video(name, tags):
+            path = tmp_path / f"{name}.mp4"
+            # The bug happened on filtergraph, so the width must not be a
+            # multiple of 32.
+            subprocess.run(
+                [
+                    "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+                    "-f", "lavfi", "-i", "testsrc2=size=200x112", "-frames:v", "1",
+                    "-c:v", "libx264", "-pix_fmt", "yuv420p10le", *tags, str(path),
+                ],
+                check=True,
+            )  # fmt: skip
+            return path
+
+        colorspace_tags = ("-colorspace", "bt709")
+        color_range_tags = ("-color_range", "pc")
+        if untagged_field == "colorspace":
+            tagged = make_video("tagged", (*colorspace_tags, *color_range_tags))
+            untagged = make_video("untagged", color_range_tags)
+        else:
+            tagged = make_video("tagged", color_range_tags)
+            untagged = make_video("untagged", ())
+        first, second = (tagged, untagged) if tagged_first else (untagged, tagged)
+
+        second_frame = next(self._decoded_frames(second, device))
+        expected = ColorConverter(device=device).convert(second_frame).data
+
+        converter = ColorConverter(device=device)
+        converter.convert(next(self._decoded_frames(first, device)))
+        got = converter.convert(second_frame).data
+        torch.testing.assert_close(got, expected, atol=0, rtol=0)
+
     @needs_cuda
     @pytest.mark.parametrize(
         ("frame_device", "converter_device"), (("cpu", "cuda"), ("cuda", "cpu"))

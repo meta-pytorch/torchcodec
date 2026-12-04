@@ -338,6 +338,8 @@ CpuDeviceInterface::convert_av_frame_to_tensor_using_filter_graph(
       av_frame.width,
       av_frame.height,
       av_frame_format,
+      av_frame.colorspace,
+      av_frame.color_range,
       av_frame.sample_aspect_ratio,
       output_dims.width,
       output_dims.height,
