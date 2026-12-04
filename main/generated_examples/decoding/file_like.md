@@ -152,13 +152,13 @@ bench(direct_url_to_ffmpeg)
 
 ```
 Decode from existing download:
-med = 194.50ms +- 1.12
+med = 194.28ms +- 0.18
 
 Download before decode:
-med = 993.13ms +- 24.98
+med = 1011.63ms +- 66.62
 
 Direct url to FFmpeg:
-med = 224.36ms +- 37.52
+med = 228.08ms +- 7.35
 ```
 
 Decoding the already downloaded video is clearly the fastest. Having to
@@ -193,7 +193,7 @@ bench(stream_while_decode)
 
 ```
 Stream while decode:
-med = 210.48ms +- 2.25
+med = 212.84ms +- 3.02
 ```
 
 Streaming the data through a file-like object is much faster than
@@ -319,10 +319,10 @@ bench(decode_from_existing_open_file_object)
 
 ```
 Decode from existing file path:
-med = 194.73ms +- 0.47
+med = 194.30ms +- 0.96
 
 Decode from existing open file object:
-med = 194.82ms +- 0.80
+med = 194.53ms +- 0.71
 ```
 
 Thankfully, the answer is both means of decoding from a local file take about
@@ -338,7 +338,7 @@ import shutil
 shutil.rmtree(temp_dir)
 ```
 
-**Total running time of the script:** (0 minutes 25.820 seconds)
+**Total running time of the script:** (0 minutes 28.507 seconds)
 
 [`Download Jupyter notebook: file_like.ipynb`](../../_downloads/f0caa5fce0f20da68647d009fb8dd8d0/file_like.ipynb)
 

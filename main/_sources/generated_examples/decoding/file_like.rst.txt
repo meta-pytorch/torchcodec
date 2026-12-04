@@ -214,13 +214,13 @@ frame. See :ref:`sphx_glr_generated_examples_decoding_approximate_mode.py` for m
  .. code-block:: none
 
     Decode from existing download:
-    med = 194.50ms +- 1.12
+    med = 194.28ms +- 0.18
 
     Download before decode:
-    med = 993.13ms +- 24.98
+    med = 1011.63ms +- 66.62
 
     Direct url to FFmpeg:
-    med = 224.36ms +- 37.52
+    med = 228.08ms +- 7.35
 
 
 
@@ -271,7 +271,7 @@ Note that using these capabilities from the fsspec library also requires the
  .. code-block:: none
 
     Stream while decode: 
-    med = 210.48ms +- 2.25
+    med = 212.84ms +- 3.02
 
 
 
@@ -435,10 +435,10 @@ An obvious question is: which is faster? The code below tests that question.
  .. code-block:: none
 
     Decode from existing file path:
-    med = 194.73ms +- 0.47
+    med = 194.30ms +- 0.96
 
     Decode from existing open file object:
-    med = 194.82ms +- 0.80
+    med = 194.53ms +- 0.71
 
 
 
@@ -471,7 +471,7 @@ Finally, let's clean up the local resources we created.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 25.820 seconds)
+   **Total running time of the script:** (0 minutes 28.507 seconds)
 
 
 .. _sphx_glr_download_generated_examples_decoding_file_like.py:
