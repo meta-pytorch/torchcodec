@@ -8197,6 +8197,27 @@ class TestImageDecoder:
 
     @needs_cuda
     @needs_jpeg
+    @pytest.mark.parametrize("progressive", (False, True))
+    @pytest.mark.parametrize(
+        "mode", ("UNCHANGED", "GRAY", "GRAY_ALPHA", "RGB", "RGB_ALPHA")
+    )
+    @pytest.mark.parametrize("batch", (False, True))
+    def test_cuda_jpeg_cmyk_unsupported(self, progressive, mode, batch):
+        buf = io.BytesIO()
+        Image.new("CMYK", (64, 48), (20, 40, 60, 80)).save(
+            buf, format="JPEG", progressive=progressive
+        )
+        cmyk = buf.getvalue()
+        # CPU decoding supports the same input.
+        assert decode_jpeg(cmyk, mode=mode).shape[1:] == (48, 64)
+        source = [GRADIENT_JPEG.path, cmyk] if batch else cmyk
+        with pytest.raises(
+            RuntimeError, match="four-component JPEG.*CMYK or YCCK.*CPU"
+        ):
+            decode_jpeg(source, mode=mode, device="cuda")
+
+    @needs_cuda
+    @needs_jpeg
     @pytest.mark.parametrize("orientation", (0, 1, 2, 3, 4, 5, 6, 7, 8))
     def test_cuda_jpeg_exif_orientation(self, orientation):
         base = Image.open(GRADIENT_JPEG.path).convert("RGB")
