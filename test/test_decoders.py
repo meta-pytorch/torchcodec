@@ -2007,6 +2007,19 @@ class TestVideoDecoder:
             return custom_frame_mappings
 
     @needs_ffmpeg_cli
+    @pytest.mark.parametrize("container", ("mpegts", "mpeg"))
+    def test_exact_mode_seeks_by_dts(self, tmp_path, container):
+        # Non-regression test for
+        # https://github.com/meta-pytorch/torchcodec/issues/1893
+        mp4_path, remuxed_path = _make_mpeg_files(tmp_path, container)
+        expected = VideoDecoder(mp4_path)[:]
+
+        decoder = VideoDecoder(remuxed_path, seek_mode="exact")
+        assert len(decoder) == len(expected)
+        for i in torch.randperm(len(decoder)).tolist():
+            assert_frames_equal(decoder[i], expected[i])
+
+    @needs_ffmpeg_cli
     @pytest.mark.parametrize("device", all_supported_devices())
     @pytest.mark.parametrize("stream_index", [0, 3])
     @pytest.mark.parametrize(
@@ -3066,6 +3079,32 @@ class TestVideoDecoder:
             assert_tensor_close_on_at_least(
                 cuda_frame.data.cpu(), cpu_frame.data, atol=3 / 255, percentage=82
             )
+
+
+def _make_mpeg_files(tmp_path, container):
+    # Encodes a stream with B-frames and several keyframes, and returns the path
+    # to an MP4 file and to an MPEG-TS ("mpegts") or MPEG-PS ("mpeg") file which
+    # both contain it. FFmpeg seeks by dts in the latter two. The high bitrate
+    # matters for MPEG-PS, where frames that share a PES packet have no pts.
+    mp4_path = tmp_path / "video.mp4"
+    remuxed_path = tmp_path / f"video.{container}"
+    subprocess.run(
+        [
+            "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+            "-f", "lavfi", "-i", "testsrc2=size=320x240:rate=30",
+            "-frames:v", "70", "-c:v", "mpeg2video", "-b:v", "8M", "-minrate", "8M", "-pix_fmt", "yuv420p",
+            "-bf", "2", "-g", "15", str(mp4_path),
+        ],
+        check=True,
+    )  # fmt: skip
+    subprocess.run(
+        [
+            "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+            "-i", str(mp4_path), "-c", "copy", "-f", container, str(remuxed_path),
+        ],
+        check=True,
+    )  # fmt: skip
+    return mp4_path, remuxed_path
 
 
 def _make_adpcm_file(tmp_path, codec, container="wav"):
@@ -6204,9 +6243,8 @@ class TestLowLevel:
         # happen is the decoder emitting them anyway, decoded against whatever
         # references it happens to hold.
         #
-        # VideoDecoder can't act as a reference here: it fails on this asset's
-        # video stream in both seek modes. We compare against a sequential
-        # decode of the same file through the low-level APIs instead.
+        # We compare against a sequential decode of the same file through the
+        # low-level APIs, because it doesn't depend on seeking.
         video = SINE_STEREO_MP2_MPEG_PS
 
         def key(frame):
@@ -6286,6 +6324,23 @@ class TestLowLevel:
         expected = video_decoder.get_frame_at(last_keyframe_index)
         assert got.pts_seconds == expected.pts_seconds < end
         assert_frames_equal(got.data, expected.data)
+
+    @needs_ffmpeg_cli
+    @pytest.mark.parametrize("container", ("mpegts", "mpeg"))
+    def test_seek_to_scanned_keyframe_seeks_by_dts(self, tmp_path, container):
+        # Non-regression test for
+        # https://github.com/meta-pytorch/torchcodec/issues/1893
+        _, path = _make_mpeg_files(tmp_path, container)
+        key_frame_pts = [p.pts for p in Demuxer(path) if p.flags & 1]
+        assert len(key_frame_pts) > 2
+
+        demuxer = Demuxer(path)
+        index = demuxer.streams[0].scan()
+        for i, pts in zip(index.key_frame_indices.tolist(), key_frame_pts):
+            demuxer.seek(index.key_frame_seconds_for(float(index.pts_seconds[i])))
+            # No check that this is the key frame itself: in MPEG-PS, the first
+            # packet may be the end of the previous frame, with the same pts.
+            assert next(iter(demuxer)).pts == pts
 
     @needs_ffmpeg_cli
     @pytest.mark.skipif(IS_WINDOWS, reason="os.mkfifo isn't available on Windows")

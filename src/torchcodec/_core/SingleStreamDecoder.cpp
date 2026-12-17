@@ -196,7 +196,12 @@ void SingleStreamDecoder::scan_file_and_update_metadata_and_index() {
 
     // Note that we set the other value in this struct, nextPts, only after
     // we have scanned all packets and sorted by pts.
-    FrameInfo frame_info = {get_pts_or_dts(packet)};
+    FrameInfo frame_info;
+    frame_info.pts = get_pts_or_dts(packet);
+    frame_info.seek_ts =
+        seeks_by_dts(*format_context_->iformat) && packet->dts != AV_NOPTS_VALUE
+        ? packet->dts
+        : frame_info.pts;
     if (packet->flags & AV_PKT_FLAG_KEY) {
       frame_info.is_key_frame = true;
       stream_infos_[stream_index].key_frames.push_back(frame_info);
@@ -286,6 +291,7 @@ void SingleStreamDecoder::read_custom_frame_mappings_update_metadata_and_index(
   for (int64_t i = 0; i < num_frames; ++i) {
     FrameInfo frame_info;
     frame_info.pts = pts_data[i];
+    frame_info.seek_ts = frame_info.pts;
     frame_info.is_key_frame = is_key_frame_data[i];
     stream_infos_[stream_index].all_frames.push_back(frame_info);
     if (frame_info.is_key_frame) {
@@ -1370,10 +1376,11 @@ bool SingleStreamDecoder::maybe_seek_to_before_desired_pts() {
   }
 
   int64_t desired_pts = cursor_;
+  int64_t seek_ts = desired_pts;
 
   // For some encodings like H265, FFMPEG sometimes seeks past the point we
-  // set as the max_ts. So we use our own index to give it the exact pts of
-  // the key frame that we want to seek to.
+  // set as the max_ts. So we use our own index to give it the exact timestamp
+  // of the key frame that we want to seek to.
   // See https://github.com/pytorch/torchcodec/issues/179 for more details.
   // See https://trac.ffmpeg.org/ticket/11137 for the underlying ffmpeg bug.
   if (!stream_info.key_frames.empty()) {
@@ -1381,12 +1388,12 @@ bool SingleStreamDecoder::maybe_seek_to_before_desired_pts() {
         get_key_frame_index_for_pts_using_scanned_index(
             stream_info.key_frames, desired_pts);
     if (desired_key_frame_index >= 0) {
-      desired_pts = stream_info.key_frames[desired_key_frame_index].pts;
+      seek_ts = stream_info.key_frames[desired_key_frame_index].seek_ts;
     }
     // Otherwise the target precedes the first *scanned* keyframe. This happens
     // when the keyframe needed to decode the target was discarded / trimmed by
     // an edit list (AV_PKT_FLAG_DISCARD) and thus not recorded in our index. We
-    // leave desired_pts as the target pts and let FFmpeg seek to the preceding
+    // leave seek_ts as the target pts and let FFmpeg seek to the preceding
     // keyframe itself (same as approximate mode, which has no scanned index).
   }
 
@@ -1394,12 +1401,12 @@ bool SingleStreamDecoder::maybe_seek_to_before_desired_pts() {
       format_context_.get(),
       stream_info.stream_index,
       INT64_MIN,
-      desired_pts,
-      desired_pts,
+      seek_ts,
+      seek_ts,
       0);
   STD_TORCH_CHECK(
       status >= 0,
-      get_seek_error_message(format_context_.get(), desired_pts, status));
+      get_seek_error_message(format_context_.get(), seek_ts, status));
 
   decode_stats_.num_flushes++;
   device_interface_->flush();
