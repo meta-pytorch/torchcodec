@@ -248,6 +248,14 @@ def _blocks_demuxer_stream_json_metadata(
     )
 
 
+def _blocks_packet_decoder_get_backend_details(decoder: torch.Tensor) -> str:
+    return _json_tensor_to_str(
+        torch.ops.torchcodec_ns._blocks_packet_decoder_get_backend_details.default(
+            decoder
+        )
+    )
+
+
 def _get_container_json_metadata(decoder: torch.Tensor) -> str:
     return _json_tensor_to_str(
         torch.ops.torchcodec_ns.get_container_json_metadata.default(decoder)

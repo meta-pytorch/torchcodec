@@ -5752,6 +5752,26 @@ class TestLowLevel:
         assert frame.pixel_format == expected_pix_fmt
         assert all(plane.device.type == "cuda" for plane in frame.planes)
 
+    @pytest.mark.parametrize("device", _low_level_devices())
+    def test_packet_decoder_cpu_fallback_supported_stream(self, device):
+        _, decoder, _ = self._make_stages(NASA_VIDEO.path, device)
+
+        assert decoder.cpu_fallback.status_known
+        assert not decoder.cpu_fallback
+        assert "No fallback required" in str(decoder.cpu_fallback)
+
+    @pytest.mark.needs_cuda
+    def test_packet_decoder_cpu_fallback_unsupported_stream(self):
+        # NVDEC doesn't decode 4:2:2 here (see
+        # test_cpu_fallback_upload_keeps_full_range), so the decoder decodes on
+        # the CPU, which it says as soon as it is built.
+        _, decoder, _ = self._make_stages(TESTSRC2_FULL_RANGE_422.path, "cuda")
+
+        assert decoder.cpu_fallback.status_known
+        assert decoder.cpu_fallback
+        assert "[CUDA]" in str(decoder.cpu_fallback)
+        assert "Video not supported" in str(decoder.cpu_fallback)
+
     @pytest.mark.needs_cuda
     @pytest.mark.parametrize(
         "video, expected_color_space, has_luma",
