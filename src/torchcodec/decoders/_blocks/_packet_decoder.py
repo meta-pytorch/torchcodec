@@ -15,6 +15,7 @@ import torch
 from torchcodec._core.ops import (
     _blocks_audio_packet_decoder_receive_frame,
     _blocks_create_packet_decoder,
+    _blocks_packet_decoder_get_backend_details,
     _blocks_packet_decoder_receive_frame,
     _blocks_packet_decoder_reset,
     _blocks_packet_decoder_send_eof,
@@ -22,6 +23,7 @@ from torchcodec._core.ops import (
 )
 
 from .._decoder_utils import convert_device_to_str
+from .._video_decoder import CpuFallbackStatus
 from ._codec_parameters import (
     _CodecParameters,
     AudioCodecParameters,
@@ -188,12 +190,34 @@ class VideoPacketDecoder(_BasePacketDecoder[RawFrame]):
             )
         if num_ffmpeg_threads is None:
             raise ValueError(f"{num_ffmpeg_threads = } should be an int.")
+        device_str = convert_device_to_str(device)
         self._init(
             codec_parameters,
             media_type="video",
-            device_str=convert_device_to_str(device),
+            device_str=device_str,
             num_ffmpeg_threads=num_ffmpeg_threads,
         )
+        self._cpu_fallback = CpuFallbackStatus()
+        backend = "CUDA" if device_str.startswith("cuda") else "CPU"
+        self._cpu_fallback._backend = backend
+
+    @property
+    def cpu_fallback(self) -> CpuFallbackStatus:
+        """Whether this decoder decodes on the CPU although it was built for a
+        CUDA device.
+
+        NVDEC doesn't decode every stream (some codecs, pixel formats and sizes
+        are out of its reach, and it needs NVCUVID). Such a stream is decoded on
+        the CPU instead, and its frames are uploaded to the device, so they come
+        out on the device either way. Use ``bool(decoder.cpu_fallback)`` to know
+        whether that happened, and ``str(decoder.cpu_fallback)`` to know why. The
+        status is known as soon as the decoder is built.
+        """
+        if not self._cpu_fallback.status_known:
+            self._cpu_fallback._read_backend_details(
+                _blocks_packet_decoder_get_backend_details(self._handle)
+            )
+        return self._cpu_fallback
 
     # methods calling super() only to pin the return type down to RawFrame. The
     # base class is generic over _Decoded, which isn't ideal for the rendered

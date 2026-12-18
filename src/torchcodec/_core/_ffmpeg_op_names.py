@@ -47,6 +47,7 @@ FFMPEG_OP_NAMES = frozenset(
         "_blocks_packet_decoder_send_packet",
         "_blocks_packet_decoder_send_eof",
         "_blocks_packet_decoder_reset",
+        "_blocks_packet_decoder_get_backend_details",
         "_blocks_packet_decoder_receive_frame",
         "_blocks_audio_packet_decoder_receive_frame",
         "_blocks_create_color_converter",
