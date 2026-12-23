@@ -210,7 +210,7 @@ class TestPublicVideoDecoderTransformOps:
 
     @pytest.mark.parametrize(
         "height_scaling_factor, width_scaling_factor",
-        ((0.5, 0.5), (0.25, 0.1), (1.0, 1.0), (0.15, 0.75)),
+        ((0.5, 0.5), (0.25, 0.1), (1.0, 1.0), (1.0, 0.5), (0.5, 1.0), (0.15, 0.75)),
     )
     @pytest.mark.parametrize("video", [NASA_VIDEO, TEST_SRC_2_720P])
     @pytest.mark.parametrize("seed", [0, 1234])
@@ -240,8 +240,14 @@ class TestPublicVideoDecoderTransformOps:
             video.path,
             transforms=[v2.RandomCrop(size=(height, width))],
         )
+        rng_state_after_decoder = torch.get_rng_state()
 
         decoder_full = VideoDecoder(video.path)
+
+        # The decoder must consume the same random numbers as TorchVision.
+        torch.manual_seed(seed)
+        v2.RandomCrop(size=(height, width))(decoder_full[0])
+        assert torch.equal(rng_state_after_decoder, torch.get_rng_state())
 
         num_frames = len(decoder_random_crop_tv)
         assert num_frames == len(decoder_full)
