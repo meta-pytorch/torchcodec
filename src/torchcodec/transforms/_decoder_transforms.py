@@ -230,8 +230,18 @@ class RandomCrop(DecoderTransform):
                 f"Input dimensions {input_dims} are smaller than the crop size {self.size}."
             )
 
-        top = int(torch.randint(0, height - self.size[0] + 1, size=()).item())
-        left = int(torch.randint(0, width - self.size[1] + 1, size=()).item())
+        # Like TorchVision, only draw an offset when there is room to move, so
+        # that both consume the same random numbers.
+        top = (
+            int(torch.randint(0, height - self.size[0] + 1, size=()).item())
+            if height > self.size[0]
+            else 0
+        )
+        left = (
+            int(torch.randint(0, width - self.size[1] + 1, size=()).item())
+            if width > self.size[1]
+            else 0
+        )
 
         return f"crop, {self.size[0]}, {self.size[1]}, {left}, {top}"
 
