@@ -53,6 +53,9 @@ struct FrameInfo {
   int64_t pts;
   int64_t duration;
   bool is_key_frame;
+  // AV_NOPTS_VALUE if the packet has none. Only used to seek, see
+  // Demuxer::get_seek_timestamp().
+  int64_t dts;
 };
 
 // The frames of one stream, in presentation order: three parallel tensors of
@@ -136,6 +139,10 @@ class FORCE_PUBLIC_VISIBILITY Demuxer {
   // what the container happens to hold, where first-added is the caller's own
   // ordering. Pass a stream to seek() to override it.
   AVStream* get_reference_stream() const;
+  // The timestamp to ask FFmpeg for in order to land on the last keyframe at or
+  // before desired_pts. That's desired_pts itself, except when the container
+  // seeks by dts and the stream was scanned, see seeks_by_dts().
+  int64_t get_seek_timestamp(int stream_index, int64_t desired_pts) const;
   // Phase one of a scan: read the container once, bucketing the packets of
   // every followed video stream. Idempotent.
   void scan_all_video_streams();

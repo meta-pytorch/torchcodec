@@ -269,19 +269,34 @@ AVStream* Demuxer::get_reference_stream() const {
   return format_context_->streams[active_stream_indices_[0]];
 }
 
+int64_t Demuxer::get_seek_timestamp(int stream_index, int64_t desired_pts)
+    const {
+  auto scanned = scanned_packets_.find(stream_index);
+  if (!seeks_by_dts(*format_context_->iformat) ||
+      scanned == scanned_packets_.end()) {
+    return desired_pts;
+  }
+  const FrameInfo* key_frame = nullptr;
+  for (const FrameInfo& packet : scanned->second) {
+    if (packet.is_key_frame && packet.pts <= desired_pts &&
+        (key_frame == nullptr || packet.pts > key_frame->pts)) {
+      key_frame = &packet;
+    }
+  }
+  return key_frame != nullptr && key_frame->dts != AV_NOPTS_VALUE
+      ? key_frame->dts
+      : desired_pts;
+}
+
 void Demuxer::seek(double seconds, std::optional<int> stream_index) {
   AVStream* reference = stream_index.has_value()
       ? format_context_->streams[resolve_stream_index(stream_index)]
       : get_reference_stream();
   int64_t desired_pts = seconds_to_closest_pts(seconds, reference->time_base);
+  int64_t seek_ts = get_seek_timestamp(reference->index, desired_pts);
 
   int status = avformat_seek_file(
-      format_context_.get(),
-      reference->index,
-      INT64_MIN,
-      desired_pts,
-      desired_pts,
-      0);
+      format_context_.get(), reference->index, INT64_MIN, seek_ts, seek_ts, 0);
   bool can_seek_bytes = !(format_context_->iformat->flags & AVFMT_NO_BYTE_SEEK);
   if (status < 0 && can_seek_bytes && seconds == 0) {
     // Streams without timestamps, like raw H.264 or HEVC streams, can't seek
@@ -344,7 +359,8 @@ void Demuxer::scan_all_video_streams() {
     scanned_packets_[packet->stream_index].push_back(
         {get_pts_or_dts(packet),
          packet->duration,
-         (packet->flags & AV_PKT_FLAG_KEY) != 0});
+         (packet->flags & AV_PKT_FLAG_KEY) != 0,
+         packet->dts});
   }
 
   seek(0);
