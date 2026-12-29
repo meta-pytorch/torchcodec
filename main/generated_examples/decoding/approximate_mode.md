@@ -91,14 +91,14 @@ bench(VideoDecoder, source=long_video_path, seek_mode="approximate")
 
 ```
 Creating a VideoDecoder object with seek_mode='exact' on a short video:
-med = 6.42ms +- 0.02
+med = 6.42ms +- 0.04
 Creating a VideoDecoder object with seek_mode='approximate' on a short video:
-med = 5.72ms +- 0.03
+med = 5.71ms +- 0.11
 
 Creating a VideoDecoder object with seek_mode='exact' on a long video:
-med = 74.27ms +- 0.77
+med = 75.06ms +- 1.38
 Creating a VideoDecoder object with seek_mode='approximate' on a long video:
-med = 8.33ms +- 0.15
+med = 8.25ms +- 0.04
 ```
 
 ## Performance: frame decoding and clip sampling
@@ -132,9 +132,9 @@ bench(sample_clips, seek_mode="approximate")
 
 ```
 Sampling clips with seek_mode='exact':
-med = 209.06ms +- 27.52
+med = 204.39ms +- 26.85
 Sampling clips with seek_mode='approximate':
-med = 142.57ms +- 29.70
+med = 138.64ms +- 25.41
 ```
 
 ## Accuracy: Metadata and frame retrieval
@@ -252,7 +252,7 @@ is usually the case when doing clip sampling, consider using "approximate".
 shutil.rmtree(temp_dir)
 ```
 
-**Total running time of the script:** (0 minutes 24.448 seconds)
+**Total running time of the script:** (0 minutes 24.279 seconds)
 
 [`Download Jupyter notebook: approximate_mode.ipynb`](../../_downloads/4bf13eb02a73a239a7e7af99b5c000a9/approximate_mode.ipynb)
 
