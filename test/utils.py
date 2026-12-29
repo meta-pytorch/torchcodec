@@ -1305,6 +1305,32 @@ TEST_NON_ZERO_START = TestVideo(
     frames={},  # Automatically loaded from json file
 )
 
+# Video with a variable frame rate, see
+# https://github.com/meta-pytorch/torchcodec/issues/653. It has 70 frames:
+#   - frames 0 to 29 at 30 fps, played in [0, 1) seconds
+#   - frames 30 to 39 at 10 fps, played in [1, 2) seconds
+#   - frames 40 to 69 at 30 fps, played in [2, 3) seconds
+# Generated with:
+#   $ ffmpeg -f lavfi -i "testsrc2=size=320x240:rate=30" \
+#       -vf "setpts=if(lt(N\,30)\,N\,if(lt(N\,40)\,30+3*(N-30)\,20+N))" \
+#       -frames:v 70 -c:v libx264 -pix_fmt yuv420p -bf 0 -g 10 \
+#       -fps_mode passthrough testsrc2_variable_fps.mp4
+# The setpts expression is in units of the 1/30 time base of testsrc2.
+# -fps_mode passthrough keeps the timestamps from setpts as they are. With it,
+# libopenh264 instead of libx264 gives the same timestamps.
+# The frames info json file was generated with:
+#   $ ffprobe -v error -hide_banner -select_streams v:0 -show_frames -of json \
+#       test/resources/testsrc2_variable_fps.mp4 \
+#       | jq '[.frames[] | {duration_time, pts_time}]'
+VARIABLE_FPS_VIDEO = TestVideo(
+    filename="testsrc2_variable_fps.mp4",
+    default_stream_index=0,
+    stream_infos={
+        0: TestVideoStreamInfo(width=320, height=240, num_color_channels=3),
+    },
+    frames={},  # Automatically loaded from json file
+)
+
 # ffmpeg -f lavfi -i "testsrc2=size=321x240:rate=25:duration=1,format=rgb24" \
 #  -c:v libx264 -pix_fmt yuv444p -profile:v high444 testsrc2_odd_width_444.mp4
 TESTSRC2_ODD_WIDTH_444 = TestVideo(

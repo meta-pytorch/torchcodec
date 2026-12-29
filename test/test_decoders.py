@@ -4,6 +4,7 @@
 # This source code is licensed under the BSD-style license found in the
 # LICENSE file in the root directory of this source tree.
 
+import bisect
 import concurrent.futures
 import contextlib
 import copy
@@ -183,6 +184,7 @@ from .utils import (
     TESTSRC2_YUVA420P_FFV1,
     TRANSPARENT_GIF,
     UNSEEKABLE_SWF,
+    VARIABLE_FPS_VIDEO,
     WAV_ODD_DATA_TRAILING_CHUNK,
 )
 
@@ -3066,6 +3068,113 @@ class TestVideoDecoder:
             assert_tensor_close_on_at_least(
                 cuda_frame.data.cpu(), cpu_frame.data, atol=3 / 255, percentage=82
             )
+
+
+class TestVideoDecoderVariableFrameRate:
+    # Tests for VARIABLE_FPS_VIDEO, whose frame rate changes twice (between
+    # frames 29 and 30, and between frames 39 and 40): see its definition in
+    # utils.py. The expected pts and durations come from ffprobe, through the
+    # checked-in all_frames_info.json file. They are rounded to the microsecond,
+    # hence the 1e-6 tolerance.
+    #
+    # We only test the exact seek mode. The approximate mode converts between
+    # frame indices and timestamps with the average fps, which is wrong for a
+    # variable frame rate video.
+
+    NUM_FRAMES = len(VARIABLE_FPS_VIDEO.frames[VARIABLE_FPS_VIDEO.default_stream_index])
+    ALL_PTS = [
+        VARIABLE_FPS_VIDEO.get_frame_info(i).pts_seconds for i in range(NUM_FRAMES)
+    ]
+
+    @classmethod
+    def _assert_frames_are(cls, frames, indices, reference_frames):
+        # Checks that `frames` are the frames at `indices`: same pts and
+        # durations as ffprobe, same data as the sequentially decoded frames.
+        infos = [VARIABLE_FPS_VIDEO.get_frame_info(i) for i in indices]
+        torch.testing.assert_close(
+            frames.pts_seconds,
+            torch.tensor([info.pts_seconds for info in infos], dtype=torch.float64),
+            atol=1e-6,
+            rtol=0,
+        )
+        torch.testing.assert_close(
+            frames.duration_seconds,
+            torch.tensor(
+                [info.duration_seconds for info in infos], dtype=torch.float64
+            ),
+            atol=1e-6,
+            rtol=0,
+        )
+        assert_frames_equal(frames.data, reference_frames[list(indices)])
+
+    @classmethod
+    def _make_decoder_and_reference_frames(cls, device):
+        # The reference frames are all the frames, decoded in order from the
+        # start, without seeking.
+        decoder, _ = make_video_decoder(
+            VARIABLE_FPS_VIDEO.path, device=device, seek_mode="exact"
+        )
+        all_frames = decoder.get_frames_in_range(0, cls.NUM_FRAMES)
+        cls._assert_frames_are(all_frames, range(cls.NUM_FRAMES), all_frames.data)
+        return decoder, all_frames.data
+
+    def test_metadata(self):
+        decoder = VideoDecoder(VARIABLE_FPS_VIDEO.path, seek_mode="exact")
+
+        last_frame = VARIABLE_FPS_VIDEO.get_frame_info(self.NUM_FRAMES - 1)
+        end_seconds = last_frame.pts_seconds + last_frame.duration_seconds
+
+        assert len(decoder) == decoder.metadata.num_frames == self.NUM_FRAMES
+        assert decoder.metadata.begin_stream_seconds == pytest.approx(0, abs=1e-6)
+        assert decoder.metadata.end_stream_seconds == pytest.approx(
+            end_seconds, abs=1e-6
+        )
+        # The average fps is not the frame rate of any part of the video.
+        assert decoder.metadata.average_fps == pytest.approx(
+            self.NUM_FRAMES / end_seconds, rel=1e-5
+        )
+
+    @pytest.mark.parametrize("device", all_supported_devices())
+    def test_get_frames_at(self, device):
+        decoder, reference_frames = self._make_decoder_and_reference_frames(device)
+
+        # Out of order, so that the decoder seeks backwards and forwards across
+        # the frame rate changes.
+        indices = [69, 30, 29, 30, 0, 45, 39]
+        frames = decoder.get_frames_at(indices)
+
+        self._assert_frames_are(frames, indices, reference_frames)
+
+    @pytest.mark.parametrize("device", all_supported_devices())
+    def test_get_frames_played_at(self, device):
+        decoder, reference_frames = self._make_decoder_and_reference_frames(device)
+
+        seconds = [1.95, 0.01, 2.99, 1.05, 0.99, 2.01, 1.5, 1.05]
+        frames = decoder.get_frames_played_at(seconds)
+
+        # A frame is played from its pts until the pts of the next frame.
+        indices = [bisect.bisect_right(self.ALL_PTS, s) - 1 for s in seconds]
+        assert indices == [39, 0, 69, 30, 29, 40, 35, 30]
+        self._assert_frames_are(frames, indices, reference_frames)
+
+    @pytest.mark.parametrize("device", all_supported_devices())
+    @pytest.mark.parametrize(
+        "start_seconds, stop_seconds",
+        (
+            (0.95, 2.05),  # Over both frame rate changes
+            (1.05, 1.95),  # Only in the low frame rate part
+        ),
+    )
+    def test_get_frames_played_in_range(self, device, start_seconds, stop_seconds):
+        decoder, reference_frames = self._make_decoder_and_reference_frames(device)
+
+        frames = decoder.get_frames_played_in_range(start_seconds, stop_seconds)
+
+        # The range starts with the frame played at start_seconds, and ends
+        # with the last frame that starts before stop_seconds.
+        start = bisect.bisect_right(self.ALL_PTS, start_seconds) - 1
+        stop = bisect.bisect_left(self.ALL_PTS, stop_seconds)
+        self._assert_frames_are(frames, range(start, stop), reference_frames)
 
 
 def _make_adpcm_file(tmp_path, codec, container="wav"):
