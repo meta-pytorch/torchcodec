@@ -76,6 +76,12 @@ class FORCE_PUBLIC_VISIBILITY PacketDecoder {
     return media_type_;
   }
 
+  // The device interface's description, which says whether a CUDA decoder
+  // decodes on the CPU.
+  std::string get_device_interface_details() const {
+    return device_interface_->get_details();
+  }
+
  private:
   std::unique_ptr<DeviceInterface> device_interface_;
   SharedAVCodecContext codec_context_;

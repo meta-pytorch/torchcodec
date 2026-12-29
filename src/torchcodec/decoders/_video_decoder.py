@@ -32,7 +32,8 @@ class CpuFallbackStatus:
 
     This class tracks whether the decoder fell back to CPU decoding.
     Users should not instantiate this class directly; instead, access it
-    via the :attr:`VideoDecoder.cpu_fallback` attribute.
+    via the :attr:`VideoDecoder.cpu_fallback` or
+    :attr:`~torchcodec.decoders.VideoPacketDecoder.cpu_fallback` attribute.
 
     Usage:
 
@@ -50,6 +51,22 @@ class CpuFallbackStatus:
     _video_not_supported: bool = field(default=False, init=False)
     _is_fallback: bool = field(default=False, init=False)
     _backend: str = field(default="", init=False)
+
+    def _read_backend_details(self, backend_details: str) -> None:
+        # Sets the status from the device interface's description, unless that
+        # says it isn't known yet.
+        if "status unknown" in backend_details:
+            return
+        self.status_known = True
+        if "CPU fallback" in backend_details:
+            self._is_fallback = True
+            if self._backend == "CUDA":
+                # Only the NVDEC interface can provide details.
+                # if it's not that nvcuvid is missing, it must be video-specific
+                if "NVCUVID not available" in backend_details:
+                    self._nvcuvid_unavailable = True
+                else:
+                    self._video_not_supported = True
 
     def __bool__(self):
         """Returns True if fallback occurred."""
@@ -284,21 +301,9 @@ class VideoDecoder:
         # status right when the VideoDecoder is instantiated, but the
         # status_known attribute is initialized to False.
         if not self._cpu_fallback.status_known:
-            backend_details = core._get_backend_details(self._decoder)
-
-            if "status unknown" not in backend_details:
-                self._cpu_fallback.status_known = True
-
-                if "CPU fallback" in backend_details:
-                    self._cpu_fallback._is_fallback = True
-                    if self._cpu_fallback._backend == "CUDA":
-                        # Only the NVDEC interface can provide details.
-                        # if it's not that nvcuvid is missing, it must be video-specific
-                        if "NVCUVID not available" in backend_details:
-                            self._cpu_fallback._nvcuvid_unavailable = True
-                        else:
-                            self._cpu_fallback._video_not_supported = True
-
+            self._cpu_fallback._read_backend_details(
+                core._get_backend_details(self._decoder)
+            )
         return self._cpu_fallback
 
     def _getitem_int(self, key: int) -> Tensor:
