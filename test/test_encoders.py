@@ -998,6 +998,11 @@ class TestEncoder:
             ffmpeg_cmd.extend(["-preset", preset])
         if crf is not None:
             ffmpeg_cmd.extend(["-crf", str(crf)])
+        if format == "avi":
+            # The MPEG-4 encoder splits frames into one slice per thread, which
+            # changes the encoded pixels. We encode with a single thread, but the
+            # CLI's default depends on the number of cores.
+            ffmpeg_cmd.extend(["-threads", "1"])
         # Output path must be last
         ffmpeg_cmd.append(ffmpeg_encoded_path)
         subprocess.run(ffmpeg_cmd, check=True)
@@ -1127,6 +1132,10 @@ class TestEncoder:
             + (["-b:a", f"{bit_rate}"] if bit_rate is not None else [])
             + (["-ac", f"{out_num_channels}"] if num_channels is not None else [])
             + ["-ar", f"{sample_rate}"]
+            # Our encoder feeds fltp samples to the mp3 encoder. The CLI picks
+            # the format closest to its input, which is s32p for SINE_MONO_S32,
+            # and that takes a different resampling and encoding path.
+            + (["-sample_fmt", "fltp"] if format == "mp3" else [])
             + [str(encoded_by_ffmpeg)],
             capture_output=True,
             check=True,
