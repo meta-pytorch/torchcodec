@@ -579,6 +579,15 @@ def test_time_based_sampler_errors(sampler):
         ):
             sampler(decoder, seconds_between_clip_starts=-1)
 
+    for seconds_between_frames in (0, -1):
+        with pytest.raises(
+            ValueError,
+            match=re.escape(
+                f"seconds_between_frames ({seconds_between_frames}) must be > 0"
+            ),
+        ):
+            sampler(decoder, seconds_between_frames=seconds_between_frames)
+
     @contextlib.contextmanager
     def restore_metadata():
         # Context manager helper that restores the decoder's metadata to its
