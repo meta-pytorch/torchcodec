@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>CpuFallbackStatus &#8212; TorchCodec 1.1.0.dev20261229+cu132 Documentation</title>
+    <title>CpuFallbackStatus &#8212; TorchCodec 1.1.0.dev20261230+cu132 Documentation</title>
   
   
   
@@ -42,7 +42,7 @@
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script src="../_static/documentation_options.js?v=f2c6de5a"></script>
+    <script src="../_static/documentation_options.js?v=1c668a6b"></script>
     <script src="../_static/doctools.js?v=888ff710"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -1208,7 +1208,8 @@ document.write(`
 <dd><p>Information about CPU fallback status.</p>
 <p>This class tracks whether the decoder fell back to CPU decoding.
 Users should not instantiate this class directly; instead, access it
-via the <code class="xref py py-attr docutils literal notranslate"><span class="pre">VideoDecoder.cpu_fallback</span></code> attribute.</p>
+via the <code class="xref py py-attr docutils literal notranslate"><span class="pre">VideoDecoder.cpu_fallback</span></code> or
+<a class="reference internal" href="torchcodec.decoders.VideoPacketDecoder.html#torchcodec.decoders.VideoPacketDecoder.cpu_fallback" title="torchcodec.decoders.VideoPacketDecoder.cpu_fallback"><code class="xref py py-attr docutils literal notranslate"><span class="pre">cpu_fallback</span></code></a> attribute.</p>
 <p>Usage:</p>
 <ul class="simple">
 <li><p>Use <code class="docutils literal notranslate"><span class="pre">str(cpu_fallback_status)</span></code> or <code class="docutils literal notranslate"><span class="pre">print(cpu_fallback_status)</span></code> to see the cpu fallback status</p></li>
@@ -1578,7 +1579,7 @@ becomes <code class="docutils literal notranslate"><span class="pre">True</span>
        "headline": "CpuFallbackStatus",
        "description": "PyTorch Documentation. Explore PyTorch, an open-source machine learning library that accelerates the path from research prototyping to production deployment.",
        "url": "/generated/torchcodec.decoders.CpuFallbackStatus.html",
-       "articleBody": "CpuFallbackStatus# class torchcodec.decoders.CpuFallbackStatus(status_known: bool = False)[source]# Information about CPU fallback status. This class tracks whether the decoder fell back to CPU decoding. Users should not instantiate this class directly; instead, access it via the VideoDecoder.cpu_fallback attribute. Usage: Use str(cpu_fallback_status) or print(cpu_fallback_status) to see the cpu fallback status Use if cpu_fallback_status: to check if any fallback occurred Examples using CpuFallbackStatus: Accelerated video decoding on GPUs with CUDA and NVDEC Accelerated video decoding on GPUs with CUDA and NVDEC status_known: bool = False# Whether the fallback status has been determined. For the NVDEC CUDA backend (the default; see set_cuda_backend()), this is always True immediately after decoder creation. For the FFmpeg CUDA backend, this becomes True after decoding the first frame.",
+       "articleBody": "CpuFallbackStatus# class torchcodec.decoders.CpuFallbackStatus(status_known: bool = False)[source]# Information about CPU fallback status. This class tracks whether the decoder fell back to CPU decoding. Users should not instantiate this class directly; instead, access it via the VideoDecoder.cpu_fallback or cpu_fallback attribute. Usage: Use str(cpu_fallback_status) or print(cpu_fallback_status) to see the cpu fallback status Use if cpu_fallback_status: to check if any fallback occurred Examples using CpuFallbackStatus: Accelerated video decoding on GPUs with CUDA and NVDEC Accelerated video decoding on GPUs with CUDA and NVDEC status_known: bool = False# Whether the fallback status has been determined. For the NVDEC CUDA backend (the default; see set_cuda_backend()), this is always True immediately after decoder creation. For the FFmpeg CUDA backend, this becomes True after decoding the first frame.",
        "author": {
          "@type": "Organization",
          "name": "PyTorch Contributors",

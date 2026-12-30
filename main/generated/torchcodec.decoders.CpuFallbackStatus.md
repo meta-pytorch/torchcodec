@@ -6,7 +6,8 @@ Information about CPU fallback status.
 
 This class tracks whether the decoder fell back to CPU decoding.
 Users should not instantiate this class directly; instead, access it
-via the `VideoDecoder.cpu_fallback` attribute.
+via the `VideoDecoder.cpu_fallback` or
+[`cpu_fallback`](torchcodec.decoders.VideoPacketDecoder.html#torchcodec.decoders.VideoPacketDecoder.cpu_fallback) attribute.
 
 Usage:
 

@@ -336,8 +336,8 @@ print(f"torchvision transform: {bench(sample_torchvision_transforms, num_threads
 ```
 
 ```
-decoder transforms: times_med = 2997.05ms +- 40.34
-torchvision transform: times_med = 4523.26ms +- 205.54
+decoder transforms: times_med = 3964.74ms +- 16.41
+torchvision transform: times_med = 4518.75ms +- 20.84
 ```
 
 The reason is that FFmpeg is applying the decoder transforms in parallel.
@@ -351,8 +351,8 @@ print(f"torchvision transform: {bench(sample_torchvision_transforms, num_threads
 ```
 
 ```
-decoder transforms: times_med = 10793.82ms +- 6.16
-torchvision transform: times_med = 12700.91ms +- 48.32
+decoder transforms: times_med = 10879.40ms +- 31.56
+torchvision transform: times_med = 12808.56ms +- 11.35
 ```
 
 In brief, our performance guidance is:
@@ -369,7 +369,7 @@ In brief, our performance guidance is:
 shutil.rmtree(temp_dir)
 ```
 
-**Total running time of the script:** (2 minutes 28.163 seconds)
+**Total running time of the script:** (2 minutes 32.815 seconds)
 
 [`Download Jupyter notebook: transforms.ipynb`](../../_downloads/f189e474be55fc74900ac94fda37f6f0/transforms.ipynb)
 

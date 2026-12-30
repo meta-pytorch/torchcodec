@@ -76,6 +76,18 @@ Multi-threaded decoding pipelines
 
 Raw frames and raw audio samples
 
+*property*cpu_fallback*: [CpuFallbackStatus](torchcodec.decoders.CpuFallbackStatus.html#torchcodec.decoders.CpuFallbackStatus)*
+
+Whether this decoder decodes on the CPU although it was built for a
+CUDA device.
+
+NVDEC doesn't decode every stream (some codecs, pixel formats and sizes
+are out of its reach, and it needs NVCUVID). Such a stream is decoded on
+the CPU instead, and its frames are uploaded to the device, so they come
+out on the device either way. Use `bool(decoder.cpu_fallback)` to know
+whether that happened, and `str(decoder.cpu_fallback)` to know why. The
+status is known as soon as the decoder is built.
+
 decode(*packet: [Packet](torchcodec.decoders.Packet.html#torchcodec.decoders.Packet)*) → [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[RawFrame](torchcodec.decoders.RawFrame.html#torchcodec.decoders.RawFrame)][[source]](../_modules/torchcodec/decoders/_blocks/_packet_decoder.html#VideoPacketDecoder.decode)
 
 Send one [`Packet`](torchcodec.decoders.Packet.html#torchcodec.decoders.Packet) to the codec and return the
