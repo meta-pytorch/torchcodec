@@ -292,6 +292,11 @@ class TestDecoder:
         with pytest.raises(ValueError, match="40 is not a valid stream"):
             Decoder(NASA_VIDEO.path, stream_index=40)
 
+        # negative indices, within and beyond the number of streams
+        for stream_index in (-1, -2, -3, -5, -6, -7):
+            with pytest.raises(ValueError, match="is not a valid stream"):
+                Decoder(NASA_VIDEO.path, stream_index=stream_index)
+
         # stream index that does exist, but it's not audio or video
         with pytest.raises(ValueError, match=r"not (a|an) (video|audio) stream"):
             Decoder(NASA_VIDEO.path, stream_index=2)

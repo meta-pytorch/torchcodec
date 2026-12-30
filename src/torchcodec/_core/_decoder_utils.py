@@ -127,7 +127,7 @@ def create_audio_decoder(
                 + _ERROR_REPORTING_INSTRUCTIONS
             )
 
-    if stream_index >= len(container_metadata.streams):
+    if not 0 <= stream_index < len(container_metadata.streams):
         raise ValueError(f"The stream at index {stream_index} is not a valid stream.")
 
     metadata = container_metadata.streams[stream_index]
@@ -188,7 +188,7 @@ def _get_and_validate_video_stream_metadata(
                 + _ERROR_REPORTING_INSTRUCTIONS
             )
 
-    if stream_index >= len(container_metadata.streams):
+    if not 0 <= stream_index < len(container_metadata.streams):
         raise ValueError(f"The stream index {stream_index} is not a valid stream.")
 
     metadata = container_metadata.streams[stream_index]
