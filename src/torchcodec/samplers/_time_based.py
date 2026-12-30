@@ -53,7 +53,7 @@ def _validate_params_time_based(
         seconds_between_frames = average_frame_duration_seconds
     elif seconds_between_frames <= 0:
         raise ValueError(
-            f"seconds_between_clip_starts ({seconds_between_clip_starts}) must be > 0, got"
+            f"seconds_between_frames ({seconds_between_frames}) must be > 0"
         )
 
     return seconds_between_frames
