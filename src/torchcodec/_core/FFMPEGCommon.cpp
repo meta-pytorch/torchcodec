@@ -136,6 +136,15 @@ int64_t get_pts_or_dts(const AVFrame& av_frame) {
   return av_frame.pts == INT64_MIN ? av_frame.pkt_dts : av_frame.pts;
 }
 
+bool seeks_by_dts(const AVInputFormat& input_format) {
+  // The MPEG-TS and MPEG-PS demuxers have no index and no seek function of
+  // their own. FFmpeg falls back to a binary search over the packets' dts, see
+  // ff_seek_frame_binary() and the read_timestamp callbacks in mpegts.c and
+  // mpeg.c.
+  std::string_view name(input_format.name);
+  return name == "mpegts" || name == "mpeg";
+}
+
 void set_duration(AVFrame& av_frame, int64_t duration) {
 #if FFMPEG_HAS_FRAME_DURATION
   av_frame.duration = duration;

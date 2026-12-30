@@ -209,6 +209,11 @@ class FORCE_PUBLIC_VISIBILITY SingleStreamDecoder {
   struct FrameInfo {
     int64_t pts = 0;
 
+    // The timestamp to pass to avformat_seek_file() to land on this frame, if
+    // it's a key frame. Same as pts, except in exact mode for the containers
+    // that seek by dts, see seeks_by_dts().
+    int64_t seek_ts = 0;
+
     // The value of the nextPts default is important: the last frame's nextPts
     // will be INT64_MAX, which ensures that the allFrames vec contains
     // FrameInfo structs with *increasing* nextPts values. That's a necessary

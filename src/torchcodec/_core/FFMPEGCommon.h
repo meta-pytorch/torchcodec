@@ -295,6 +295,13 @@ void set_duration(AVFrame& frame, int64_t duration);
 int64_t get_pts_or_dts(ReferenceAVPacket& packet);
 int64_t get_pts_or_dts(const AVFrame& av_frame);
 
+// Whether avformat_seek_file() compares the target timestamp against the
+// packets' dts, and not their pts. To land on a given keyframe in such a
+// container we must ask for the keyframe's dts: with B-frames, its pts is
+// greater than the dts of the packets that follow it, so asking for its pts
+// lands after the keyframe.
+bool seeks_by_dts(const AVInputFormat& input_format);
+
 // Fills in a missing pts from the end of the previous frame if missing, and
 // derives the duration from nb_samples, like the ffmpeg CLI does in
 // audio_ts_process():
