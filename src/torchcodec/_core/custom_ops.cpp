@@ -112,6 +112,7 @@ STABLE_TORCH_LIBRARY_FRAGMENT(torchcodec_ns, m) {
       "_blocks_packet_decoder_send_packet(Tensor(a!) decoder, Tensor packet) -> int");
   m.def("_blocks_packet_decoder_send_eof(Tensor(a!) decoder) -> int");
   m.def("_blocks_packet_decoder_reset(Tensor(a!) decoder) -> ()");
+  m.def("_blocks_packet_decoder_get_backend_details(Tensor decoder) -> Tensor");
   m.def(
       "_blocks_packet_decoder_receive_frame(Tensor(a!) decoder) -> (Tensor, int, int?, float, float, Tensor)");
   m.def(
@@ -1515,6 +1516,13 @@ void _blocks_packet_decoder_reset(torch::stable::Tensor& decoder) {
   unwrap_tensor_to_pointer<PacketDecoder>(decoder)->reset();
 }
 
+// The details are returned as UTF-8 bytes, see Note [Returning text from ops].
+torch::stable::Tensor _blocks_packet_decoder_get_backend_details(
+    torch::stable::Tensor& decoder) {
+  return string_to_tensor(unwrap_tensor_to_pointer<PacketDecoder>(decoder)
+                              ->get_device_interface_details());
+}
+
 // (frame_handle, status, pts, pts_seconds, duration_seconds, storage). `pts`
 // is in the decoder's time base, and is None when the frame has no timestamp.
 using OpsReceiveFrameOutput = std::tuple<
@@ -2391,6 +2399,9 @@ STABLE_TORCH_LIBRARY_IMPL(torchcodec_ns, CPU, m) {
       TORCH_BOX(&_blocks_packet_decoder_send_eof));
   m.impl(
       "_blocks_packet_decoder_reset", TORCH_BOX(&_blocks_packet_decoder_reset));
+  m.impl(
+      "_blocks_packet_decoder_get_backend_details",
+      TORCH_BOX(&_blocks_packet_decoder_get_backend_details));
   m.impl(
       "_blocks_packet_decoder_receive_frame",
       TORCH_BOX(&_blocks_packet_decoder_receive_frame));
