@@ -271,7 +271,14 @@ void sort_codec_options(
 } // namespace
 
 MultiStreamEncoder::~MultiStreamEncoder() {
-  close();
+  // close() flushes the encoders and writes the trailer, which can throw (e.g.
+  // if the file-like object's write() fails). A destructor must not let that
+  // escape, or the process is terminated. Errors the user can act on are
+  // reported by an explicit close() call.
+  try {
+    close();
+  } catch (...) {
+  }
 }
 
 MultiStreamEncoder::MultiStreamEncoder() {
