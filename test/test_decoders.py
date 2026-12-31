@@ -855,6 +855,28 @@ class TestVideoDecoder:
         ref_frame6 = H265_VIDEO.get_frame_data_by_index(5)
         assert_frames_equal(ref_frame6, decoder.get_frame_played_at(0.5).data)
 
+    @pytest.mark.parametrize("seek_mode", ("exact", "approximate"))
+    @pytest.mark.parametrize("frame_index", (11, 23))
+    def test_get_frame_played_at_before_keyframe_coarse_time_base(
+        self, seek_mode, frame_index
+    ):
+        # This AVI has a 1/30 time base and a keyframe every 12 frames. A
+        # timestamp in the second half of the frame right before a keyframe
+        # used to be rounded up to the keyframe's pts, and the keyframe was
+        # returned instead of the frame that is played at that timestamp.
+        decoder, _ = make_video_decoder(
+            TEST_SRC_2_720P_MPEG4.path, device="cpu", seek_mode=seek_mode
+        )
+        expected = decoder.get_frame_at(frame_index)
+        seconds = expected.pts_seconds + 0.75 * expected.duration_seconds
+
+        fresh_decoder, _ = make_video_decoder(
+            TEST_SRC_2_720P_MPEG4.path, device="cpu", seek_mode=seek_mode
+        )
+        frame = fresh_decoder.get_frame_played_at(seconds)
+        assert frame.pts_seconds == expected.pts_seconds
+        assert_frames_equal(frame.data, expected.data)
+
     @pytest.mark.parametrize("device", all_supported_devices())
     @pytest.mark.parametrize("seek_mode", ("exact", "approximate"))
     def test_get_frame_at_after_get_frame_played_at(self, device, seek_mode):
