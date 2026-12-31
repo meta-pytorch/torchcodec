@@ -157,8 +157,23 @@ def _read(id_: int, buf: int, size: int) -> int:
 def _write(id_: int, buf: int, size: int) -> int:
     context = _ALIVE_CONTEXTS[id_]
     try:
-        result = context.file_like.write(ctypes.string_at(buf, size))
-        return _check_int64_result(result, "write")
+        # write() may accept fewer bytes than it was given (e.g. a raw stream
+        # or socket). FFmpeg does not retry short writes: it drops the rest and
+        # the output is silently corrupted. So keep writing until all of buf is
+        # consumed.
+        data = ctypes.string_at(buf, size)
+        total_num_written = 0
+        while total_num_written < size:
+            remaining = data[total_num_written:] if total_num_written else data
+            result = context.file_like.write(remaining)
+            num_bytes = _check_int64_result(result, "write")
+            if num_bytes <= 0 or num_bytes > len(remaining):
+                raise ValueError(
+                    f"write() returned {num_bytes} for a buffer of "
+                    f"{len(remaining)} bytes."
+                )
+            total_num_written += num_bytes
+        return total_num_written
     except BaseException as e:
         context.error_message = _format_error(e)
         return _CALLBACK_ERROR
