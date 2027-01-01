@@ -245,7 +245,9 @@ def decode_jpeg(
             16-bit range (0-255 -> 0-65535).
         device (str or torch.device, optional): Device to decode on, ``"cpu"``
             (default) or a CUDA device. CUDA decoding uses nvJPEG. We recommend
-            passing a batch of sources when decoding on CUDA, for speed.
+            passing a batch of sources when decoding on CUDA, for speed. CUDA
+            decoding does not support four-component JPEGs (such as CMYK or
+            YCCK); decode these on CPU instead.
 
     Returns:
         torch.Tensor or list of torch.Tensor of shape ``C, H, W``: The decoded
