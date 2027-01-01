@@ -515,6 +515,12 @@ void SingleStreamDecoder::add_audio_stream(
         "num_channels must be > 0. Got: ",
         *audio_stream_options.num_channels);
   }
+  if (audio_stream_options.sample_rate.has_value()) {
+    STD_TORCH_CHECK(
+        *audio_stream_options.sample_rate > 0,
+        "sample_rate must be > 0. Got: ",
+        *audio_stream_options.sample_rate);
+  }
 
   // We hardcode ffmpegThreadCount=1 for audio, see
   // https://github.com/pytorch/torchcodec/issues/1253 and
