@@ -783,6 +783,23 @@ class TestVideoDecoder:
 
     @pytest.mark.parametrize("device", all_supported_devices())
     @pytest.mark.parametrize("seek_mode", ("exact", "approximate"))
+    @pytest.mark.parametrize(
+        "indices", ([], torch.tensor([], dtype=torch.int64)), ids=("list", "tensor")
+    )
+    def test_get_frames_at_empty(self, device, seek_mode, indices):
+        decoder, device = make_video_decoder(
+            NASA_VIDEO.path, device=device, seek_mode=seek_mode
+        )
+
+        frames = decoder.get_frames_at(indices)
+
+        assert isinstance(frames, FrameBatch)
+        assert frames.data.shape == (0, 3, NASA_VIDEO.height, NASA_VIDEO.width)
+        assert frames.pts_seconds.shape == (0,)
+        assert frames.duration_seconds.shape == (0,)
+
+    @pytest.mark.parametrize("device", all_supported_devices())
+    @pytest.mark.parametrize("seek_mode", ("exact", "approximate"))
     def test_get_frames_at_fails(self, device, seek_mode):
         decoder, _ = make_video_decoder(
             NASA_VIDEO.path, device=device, seek_mode=seek_mode
